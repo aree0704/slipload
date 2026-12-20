@@ -70,14 +70,25 @@ export function drawRingLabel(g, camera, width, height, target, state, speedBand
 }
 
 export function drawRunwayLabels(g, camera, width, height, strips, state) {
+  let nearest = null;
+  let nearestDist = Infinity;
+  for (const strip of strips) {
+    const d = Math.hypot(strip.x - state.pos.x, strip.z - state.pos.z);
+    if (d < nearestDist) {
+      nearestDist = d;
+      nearest = strip;
+    }
+  }
   for (const strip of strips) {
     const near = stripPoint(strip, -strip.length / 2, 0);
     const dist = Math.hypot(strip.x - state.pos.x, strip.z - state.pos.z);
-    if (dist > 2500) continue;
+    // Far strips are labelled only when they are the nearest one, so labels never pile up.
+    if (dist > 2500 || (dist > 1500 && strip !== nearest)) continue;
     if (!projectToHud(camera, strip.x, strip.elevation + 2, strip.z, width, height, SCREEN)) continue;
     if (SCREEN.x < 318 || SCREEN.x > width - 318 || SCREEN.y < 110 || SCREEN.y > 548) continue;
     const papi = papiReds(state, strip);
-    const lx = SCREEN.x;
+    // Keep the box clear of the tape columns; the leader line still points at the runway.
+    const lx = Math.min(width - 500, Math.max(500, SCREEN.x));
     const ly = Math.max(150, SCREEN.y - 62);
     g.strokeStyle = '#ffffff';
     g.lineWidth = 1.5;

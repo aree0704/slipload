@@ -40,6 +40,12 @@ export const boardScene = {
     career.record(sampleResult(third, 420, { flight: clean, landing: { grade: 'B', fpm: 110, onStrip: true, centreOffset: 1.4, total: 160 }, cargo: { carried: 6, worstShift: 0.2, slideMetres: 0, jettisoned: 0, relashed: 0 } }), [], third);
     career.record(sampleResult(fourth, 820, { cargo: { carried: 6, worstShift: 0.7, slideMetres: 1.4, jettisoned: 2, relashed: 0 } }), [], fourth);
     career.record(sampleResult(sixth, 330, { cargo: { carried: 0, worstShift: 0, slideMetres: 0, jettisoned: 0, relashed: 0 } }), [], sixth);
+    // Further along: a survey, a rescue, the headland loop and the alpine final.
+    const byId = (id) => MISSIONS.find((m) => m.id === id);
+    career.record(sampleResult(byId('mesa-survey'), 560, { flight: clean }), [], byId('mesa-survey'));
+    career.record(sampleResult(byId('reef-rescue'), 610, { cargo: { carried: 4, worstShift: 0.3, slideMetres: 0.3, jettisoned: 0, relashed: 0 } }), [], byId('reef-rescue'));
+    career.record(sampleResult(byId('lighthouse-gates'), 1280), pressOn, byId('lighthouse-gates'));
+    career.record(sampleResult(byId('velden-final'), 490, { flight: clean, landing: { grade: 'A', fpm: 95, onStrip: true, centreOffset: 0.8, total: 190 } }), [], byId('velden-final'));
     career.buy('ratchetStraps');
     career.buy('coarseProp');
     flow.board();

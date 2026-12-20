@@ -16,6 +16,10 @@ import { bellwickGlide } from './coast/m13-bellwick-glide.js';
 import { lighthouseGates } from './coast/m14-lighthouse-gates.js';
 import { amarelCrosswind } from './coast/m15-amarel-crosswind.js';
 import { islandDrop } from './coast/m16-island-drop.js';
+import { veldenFinal } from './alpine/m17-velden-final.js';
+import { hollinLakeFires } from './alpine/m18-hollin-lake-fires.js';
+import { shelfShuttle } from './alpine/m19-shelf-shuttle.js';
+import { valleyGates } from './alpine/m20-valley-gates.js';
 
 export const MISSIONS = [
   tessalyGates,
@@ -34,6 +38,10 @@ export const MISSIONS = [
   lighthouseGates,
   amarelCrosswind,
   islandDrop,
+  veldenFinal,
+  hollinLakeFires,
+  shelfShuttle,
+  valleyGates,
 ].sort((a, b) => a.number - b.number);
 
 export function missionById(id) {

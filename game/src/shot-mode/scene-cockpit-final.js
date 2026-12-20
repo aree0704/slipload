@@ -1,11 +1,11 @@
-// Cockpit scene: sortie 3, the pilot's seat on short final to Emberfall Strip. The autopilot
+// Cockpit scene: sortie 17, the pilot's seat on short final to Velden Meadow in Hollin Valley. The autopilot
 // tracks the extended centreline down the 3.5 degree slope at approach speed.
 
 import { stripPoint } from '../terrain/airstrip-flatten.js';
 import { stripCoordinates } from '../flight/landing-score.js';
 
 export const cockpitFinalScene = {
-  missionId: 'emberfall-final',
+  missionId: 'velden-final',
   airframeId: 'dunlin',
   camera: 'cockpit',
   steps: 2200,

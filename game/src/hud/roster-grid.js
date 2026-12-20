@@ -27,7 +27,7 @@ export function drawRosterGrid(g, x, y, width, view) {
       g.lineTo(cx + cell * 0.8, y + 3.5);
       g.stroke();
     } else {
-      text(g, `${number}`, cx + cell / 2, y + 11, 9.5, number === view.mission.number ? THEME.amber : THEME.dim, 'center');
+      text(g, `${number}`, cx + cell / 2, y + 11, cell >= 15 ? 9.5 : 7.5, number === view.mission.number ? THEME.amber : THEME.dim, 'center');
     }
   }
 }
