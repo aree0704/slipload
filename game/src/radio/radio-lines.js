@@ -51,6 +51,21 @@ export const RADIO_LINES = {
   missionFail: { priority: 5, gap: 0, lines: ['That one is off the board for today.', 'We will try that contract again.'] },
   gearUp: { priority: 4, gap: 10, lines: ['Check your gear! Gear is up.', 'Three greens? I see none.'] },
   flapsSpeed: { priority: 2, gap: 15, lines: ['Flaps out and fast. Slow down or clean up.'] },
+  ceilingBust: { priority: 3, gap: 6, lines: ['Above the rim! They can see you from the ridge.', 'Too high. Get back under the line.'] },
+  underCeiling: { priority: 1, gap: 14, lines: ['Nice and low. Keep it in the canyon.', 'Below the line. Lovely.'] },
+  checkpoint: { priority: 1, gap: 4, lines: ['Checkpoint. Keep going.', 'Marker passed.'] },
+  loaded: { priority: 3, gap: 4, lines: ['Freight aboard. Lash it and go.', 'Loaded. That is more weight in the back, mind the turns.'] },
+  delivered: { priority: 3, gap: 4, lines: ['Delivered. Signed for.', 'They have the crates. Good stop.'] },
+  scooping: { priority: 2, gap: 6, lines: ['Scooping. Keep her skimming.', 'Water coming aboard.'] },
+  tankFull: { priority: 2, gap: 6, lines: ['Tank full. She is heavy now: gentle turns, it sloshes.', 'Full load. Climb out easy.'] },
+  fireHit: { priority: 2, gap: 3, lines: ['Good drop! That fire is down.', 'Right on it.'] },
+  fireOut: { priority: 3, gap: 3, lines: ['That one is out.', 'Fire out. Next one.'] },
+  dropWide: { priority: 2, gap: 3, lines: ['Wide. Lead the drop.', 'Water on bare rock. Try again.'] },
+  swimmerSeen: { priority: 3, gap: 5, lines: ['Flare! Swimmer in sight.', 'I see a flare, go take a look.'] },
+  raftGood: { priority: 3, gap: 3, lines: ['Raft is next to them. Good drop.', 'They have the raft. Well done.'] },
+  raftWide: { priority: 2, gap: 3, lines: ['Raft is too far away. Try again.', 'They cannot swim to that.'] },
+  engineOut: { priority: 5, gap: 0, lines: ['Engine is quiet. Best glide, pick a field.', 'You have lost the engine. Trim for glide.'] },
+  inReach: { priority: 2, gap: 10, lines: ['Strip is in reach. Do not stretch it.', 'You will make it. Keep the speed.'] },
 };
 
 export function radioEventNames() {

@@ -45,6 +45,86 @@ const ICON_DRAWERS = {
   },
 };
 
+Object.assign(ICON_DRAWERS, {
+  ceiling(g, s, color) {
+    g.strokeStyle = color;
+    g.lineWidth = s * 0.08;
+    g.setLineDash([s * 0.1, s * 0.06]);
+    g.beginPath();
+    g.moveTo(s * 0.08, s * 0.3);
+    g.lineTo(s * 0.92, s * 0.3);
+    g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = '#c45a34';
+    g.beginPath();
+    g.moveTo(0, s);
+    g.lineTo(s * 0.2, s * 0.45);
+    g.lineTo(s * 0.35, s);
+    g.moveTo(s * 0.65, s);
+    g.lineTo(s * 0.82, s * 0.4);
+    g.lineTo(s, s);
+    g.fill();
+    g.fillStyle = '#ffffff';
+    g.fillRect(s * 0.35, s * 0.58, s * 0.3, s * 0.08);
+  },
+  shuttle(g, s, color) {
+    g.fillStyle = color;
+    g.fillRect(s * 0.1, s * 0.5, s * 0.3, s * 0.3);
+    g.fillRect(s * 0.6, s * 0.5, s * 0.3, s * 0.3);
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = s * 0.07;
+    g.beginPath();
+    g.moveTo(s * 0.25, s * 0.38);
+    g.quadraticCurveTo(s * 0.5, s * 0.05, s * 0.75, s * 0.38);
+    g.lineTo(s * 0.64, s * 0.3);
+    g.stroke();
+  },
+  water(g, s, color) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(s * 0.5, s * 0.08);
+    g.quadraticCurveTo(s * 0.86, s * 0.56, s * 0.5, s * 0.86);
+    g.quadraticCurveTo(s * 0.14, s * 0.56, s * 0.5, s * 0.08);
+    g.fill();
+    g.fillStyle = '#ff8a3c';
+    g.fillRect(s * 0.1, s * 0.86, s * 0.8, s * 0.1);
+  },
+  raft(g, s, color) {
+    g.strokeStyle = color;
+    g.lineWidth = s * 0.14;
+    g.beginPath();
+    g.ellipse(s / 2, s * 0.6, s * 0.34, s * 0.22, 0, 0, Math.PI * 2);
+    g.stroke();
+    g.fillStyle = '#ffffff';
+    g.fillRect(s * 0.47, s * 0.05, s * 0.06, s * 0.3);
+  },
+  camera(g, s, color) {
+    g.fillStyle = color;
+    g.fillRect(s * 0.12, s * 0.3, s * 0.76, s * 0.5);
+    g.fillRect(s * 0.3, s * 0.2, s * 0.2, s * 0.12);
+    g.fillStyle = '#06101f';
+    g.beginPath();
+    g.arc(s / 2, s * 0.55, s * 0.16, 0, Math.PI * 2);
+    g.fill();
+  },
+  glide(g, s, color) {
+    g.strokeStyle = color;
+    g.lineWidth = s * 0.08;
+    g.setLineDash([s * 0.08, s * 0.06]);
+    g.beginPath();
+    g.moveTo(s * 0.1, s * 0.2);
+    g.lineTo(s * 0.85, s * 0.8);
+    g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.moveTo(s * 0.1, s * 0.1);
+    g.lineTo(s * 0.32, s * 0.24);
+    g.lineTo(s * 0.12, s * 0.32);
+    g.fill();
+  },
+});
+
 export function drawTypeIcon(g, kind, size, color) {
   const draw = ICON_DRAWERS[kind] || ICON_DRAWERS.ring;
   g.clearRect(0, 0, size, size);
