@@ -31,7 +31,7 @@ export function buildLoadShiftDecision(ctx) {
   return {
     id: 'loadShift',
     title: 'LOAD HAS SHIFTED',
-    seconds: 12,
+    seconds: 15,
     defaultIndex: 1,
     options: [
       {

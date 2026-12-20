@@ -11,6 +11,14 @@ export function canyonRiverX(z) {
   return 520 * Math.sin(z / 1400 + 0.3) + 240 * Math.sin(z / 610 + 1.3) + 80 * Math.sin(z / 270 + 0.4);
 }
 
+// The flying line down the canyon: the river centreline averaged over 700 m, so it cuts the
+// tight meanders but stays between the lower walls.
+export function canyonFlyingLineX(z) {
+  let sum = 0;
+  for (let k = -3; k <= 3; k++) sum += canyonRiverX(z + k * 115);
+  return sum / 7;
+}
+
 export function canyonRiverHalfWidth(z) {
   return 38 + 14 * Math.sin(z / 330);
 }

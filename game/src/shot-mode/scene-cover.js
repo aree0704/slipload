@@ -6,8 +6,8 @@ export const coverScene = {
   missionId: 'tessaly-gates',
   airframeId: 'dunlin',
   camera: 'chase',
-  steps: 620,
-  autopilot: { cruiseSpeed: 60, maxBank: 0.62, minAgl: 35 },
+  steps: 1380,
+  autopilot: { cruiseSpeed: 60, maxBank: 0.75, minAgl: 35 },
   drive(session, pilot) {
     const target = session.rule.target(session.state);
     pilot.steer(session.state, { x: target.x, y: target.y, z: target.z, speed: 59 }, session.controls, 1 / 60, session.env);

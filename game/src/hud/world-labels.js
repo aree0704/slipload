@@ -73,7 +73,7 @@ export function drawRunwayLabels(g, camera, width, height, strips, state) {
   for (const strip of strips) {
     const near = stripPoint(strip, -strip.length / 2, 0);
     const dist = Math.hypot(strip.x - state.pos.x, strip.z - state.pos.z);
-    if (dist > 4200) continue;
+    if (dist > 2500) continue;
     if (!projectToHud(camera, strip.x, strip.elevation + 2, strip.z, width, height, SCREEN)) continue;
     if (SCREEN.x < 318 || SCREEN.x > width - 318 || SCREEN.y < 110 || SCREEN.y > 548) continue;
     const papi = papiReds(state, strip);

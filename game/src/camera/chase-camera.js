@@ -19,8 +19,9 @@ export function createChaseCamera(camera) {
   return {
     name: 'chase',
     fov: 58,
-    distance: 15.5,
-    height: 4.4,
+    distance: 19,
+    height: 4.6,
+    lookDrop: -2.6,
     reset() {
       started = false;
     },
@@ -34,7 +35,8 @@ export function createChaseCamera(camera) {
       WANT.copy(state.pos).addScaledVector(FWD, -this.distance * span);
       WANT.y += this.height * span;
       LOOK.copy(state.pos).addScaledVector(FWD, 26);
-      LOOK.y += 3.2 * span;
+      // Looking a little below the aircraft's level puts it in the lower centre, above the panel.
+      LOOK.y += this.lookDrop * span;
       if (!started) {
         position.copy(WANT);
         lookAt.copy(LOOK);
