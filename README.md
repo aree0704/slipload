@@ -22,10 +22,16 @@ You can fly the load back by banking gently the other way, land to re-lash it, o
 
 ## What is in it (true counts)
 
-- **3 sorties in 3 mission types**:
-  - *ring course*: gates below the canyon rim, a streak multiplier up to x5, and a speed-band bonus;
-  - *air drop*: crates onto marked camps; the chutes drift with the wind, and a predicted landing point is drawn on the sea;
-  - *ferry and land*: a glideslope and centreline approach with a PAPI and a scored touchdown.
+- **16 sorties in 9 mission types**. Each type has its own rule, its own HUD element and its own scoring, and every one of them carries a load that can shift:
+  - *ring course* (3): gates below the rim or round the headland, a streak multiplier up to x5, and a speed-band bonus;
+  - *air drop* (2): crates onto marked camps; the chutes drift with the wind, and a predicted landing point is drawn;
+  - *ferry and land* (2): a glideslope and centreline approach with a PAPI and a scored touchdown, including a 14 kt crosswind;
+  - *canyon run* (1): stay under a height ceiling over the river; points per second low, points lost while "seen";
+  - *freight shuttle* (1): land and stop to load or deliver crates, so each leg flies at a different weight and stall speed;
+  - *water bombing* (2): skim to scoop, then drop on particle fires. The water sloshes at a lower bank than freight, and a wheeled aircraft that touches the water ditches;
+  - *sea rescue* (1): swimmers show only by flare within 900 m; rafts must land within 40 m of them;
+  - *photo survey* (2): pass each frame inside a box of ground track, height and bank;
+  - *engine-out glide* (2): the engine quits; glide reach is computed from the mass and the shift, so jettisoning crates stretches it.
 - **2 stages**: Emberfall Canyon (layered strata walls, a turquoise river with sandbars, pines, three airstrips) and Corallin Coast (reef shallows from pale to deep blue, surf foam, sea stacks, the Bellwick lighthouse, a harbour town, boats, a water lane).
 - **4 airframes**, built from named parts (fuselage, wings, struts, tail, propeller, gear or floats, livery stripes, registration letters, cabin glass, nacelles, spray boom):
   - PP-1 Dunlin, a high-wing bush plane;
@@ -80,6 +86,8 @@ The game is plain static files under `game/`. It makes no network request at run
 - `tools/shoot.mjs` reproduces the screenshots. Each `?shot=<name>&seed=<n>` scene in `shots.json` flies the real rules forward with an autopilot for a fixed number of steps, then captures the frame through the DevTools protocol in headless Chromium.
 - `tools/playtest.mjs` plays the title, the board, three mission types, a crash and the debrief, and checks for NaN and console errors.
 - `tools/flight-check.mjs` checks the flight model of every airframe in Node.
+- `tools/mission-check.mjs` starts every sortie, draws its HUD and flies it hands-off for 400 steps.
+- `tools/rule-check.mjs <ids>` flies sorties with the autopilot aimed at each rule's own target and drops on the rule's cue, to exercise the scoring.
 - `MAKEFUN_OUTPUT_DIR=out node main.ts` checks the screenshots and writes the hand-in.
 
 ## Source layout
