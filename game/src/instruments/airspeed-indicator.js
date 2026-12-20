@@ -15,7 +15,8 @@ export function drawAirspeedIndicator(g, cx, cy, r, state) {
   drawArc(g, cx, cy, r, stall * 0.9, stall * 1.7, 0, max, START, END, '#f3f7fb');
   drawArc(g, cx, cy, r * 0.93, stall, toKnots(state.spec.neverExceed) * 0.85, 0, max, START, END, '#4ef08a');
   drawArc(g, cx, cy, r * 0.93, toKnots(state.spec.neverExceed) * 0.85, toKnots(state.spec.neverExceed), 0, max, START, END, '#ffc53d');
-  drawTicks(g, cx, cy, r, 0, max, 10, 2, START, END);
+  // Numerals every 40 kt: at 20 kt they crowd each other on a small dial.
+  drawTicks(g, cx, cy, r, 0, max, 10, 4, START, END);
   // Stall bug.
   const a = dialAngle(stall, 0, max, START, END);
   g.fillStyle = '#ff5a4f';

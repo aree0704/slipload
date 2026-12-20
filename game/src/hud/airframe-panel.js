@@ -50,11 +50,11 @@ export function drawAirframePanel(g, rect, state) {
     const value = health[part];
     const color = healthColor(value);
     text(g, PART_LABELS[part], x, y, 11, THEME.text);
-    text(g, `${Math.round(value * 100)}%`, x + 90, y, 11.5, color, 'right');
+    text(g, `${Math.round(value * 100)}%`, x + 102, y, 11.5, color, 'right');
     g.fillStyle = 'rgba(255,255,255,0.14)';
-    g.fillRect(x + 96, y - 8, 68, 7);
+    g.fillRect(x + 107, y - 8, 56, 7);
     g.fillStyle = color;
-    g.fillRect(x + 96, y - 8, 68 * value, 7);
+    g.fillRect(x + 107, y - 8, 56 * value, 7);
     y += 12;
     const effect = partEffect(part, value, state.handling);
     if (effect) {

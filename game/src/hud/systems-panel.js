@@ -25,7 +25,7 @@ export function drawSystemsPanel(g, rect, state, refitNames) {
   const minutes = enduranceMinutes(state);
   row(g, x, y, w, 'FUEL', `${Math.round(state.fuel)} KG  ${minutes > 0 ? Math.round(minutes) : 0} MIN`, fuelFrac, fuelColor);
   y += 16;
-  const gearText = !state.spec.retractable ? (state.spec.floats ? 'FLOATS' : 'FIXED DN') : state.gearDown ? 'DOWN' : 'UP';
+  const gearText = !state.spec.retractable ? (state.spec.floats ? 'FLOATS' : 'FIXED') : state.gearDown ? 'DOWN' : 'UP';
   pill(g, x, y, 90, 19, state.gearDown ? THEME.good : THEME.amber, `GEAR ${gearText}`, THEME.dark, 10.5);
   pill(g, x + 95, y, 84, 19, state.flaps > 0 ? THEME.cyan : 'rgba(255,255,255,0.2)', `FLAPS ${state.flaps * 15}\u00b0`, state.flaps > 0 ? THEME.dark : THEME.text, 10.5);
   pill(g, x + 184, y, 92, 19, state.brakes ? THEME.bad : 'rgba(255,255,255,0.2)', state.brakes ? 'BRAKES ON' : 'BRAKES OFF', state.brakes ? '#fff' : THEME.text, 10.5);
