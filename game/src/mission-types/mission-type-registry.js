@@ -33,7 +33,7 @@ export const MISSION_TYPE_INFO = {
   waterBombing: { short: 'FIRE', label: 'WATER BOMB', icon: 'water', color: '#3fa9ff', rule: 'Skim to scoop, drop on fires; the water sloshes sooner than freight.' },
   seaRescue: { short: 'RESCUE', label: 'SEA RESCUE', icon: 'raft', color: '#ff5a4f', rule: 'Find swimmers by flare, drop rafts within their reach.' },
   photoSurvey: { short: 'SURVEY', label: 'PHOTO SURVEY', icon: 'camera', color: '#b58cff', rule: 'Pass each frame inside the heading, height and bank box.' },
-  engineOut: { short: 'DEAD STICK', label: 'ENGINE OUT', icon: 'glide', color: '#ffd84a', rule: 'The engine quits; glide the load to a strip, lighten to stretch it.' },
+  engineOut: { short: 'GLIDE', label: 'ENGINE OUT', icon: 'glide', color: '#ffd84a', rule: 'The engine quits; glide the load to a strip, lighten to stretch it.' },
   cropDusting: { short: 'DUSTING', label: 'CROP DUSTING', icon: 'spray', color: '#9be15d', rule: 'Boom on over the lanes at 6-26 ft; the hopper sloshes and empties as you spray.' },
 };
 
