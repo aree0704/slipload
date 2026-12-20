@@ -11,12 +11,12 @@ export function drawLoadPanel(g, rect, state, time) {
   const h = state.handling;
   const shifted = isShifted(cargo);
   panel(g, rect.x, rect.y, rect.w, rect.h, 'LOAD & BALANCE', shifted ? THEME.amber : null);
-  text(g, cargo.mass > 0 ? `${cargo.crates} CRATES  ${Math.round(cargo.mass)} KG` : 'NO FREIGHT', rect.x + rect.w - 10, rect.y + 18, 11.5, THEME.text, 'right');
+  fitText(g, cargo.mass > 0 ? `${cargo.crates} CRATES  ${Math.round(cargo.mass)} KG` : 'NO FREIGHT', rect.x + rect.w - 10, rect.y + 18, 88, 11.5, THEME.text, 'right');
 
   // Cabin floor, nose up the panel.
   const fx = rect.x + 12;
   const fy = rect.y + 28;
-  const fw = 96;
+  const fw = 69;
   const fh = 130;
   g.fillStyle = 'rgba(255,255,255,0.08)';
   g.fillRect(fx, fy, fw, fh);
@@ -67,23 +67,23 @@ export function drawLoadPanel(g, rect, state, time) {
   g.lineWidth = 1.5;
   g.stroke();
 
-  const x = rect.x + 118;
+  const x = rect.x + 89;
   let y = rect.y + 42;
   const sideCm = Math.round(Math.abs(cargo.side) * 100);
   const aftCm = Math.round(Math.abs(cargo.aft) * 100);
   const cg = sideCm < 1 && aftCm < 1 ? 'CG CENTRED' : `CG ${sideCm} CM ${cargo.side >= 0 ? 'R' : 'L'}  ${aftCm} CM ${cargo.aft >= 0 ? 'AFT' : 'FWD'}`;
-  fitText(g, cg, x, y, rect.w - 128, 13, shifted ? THEME.amber : THEME.good);
+  fitText(g, cg, x, y, rect.w - 94, 13, shifted ? THEME.amber : THEME.good);
   y += 19;
-  fitText(g, pullDescription(h), x, y, rect.w - 128, 12, Math.abs(h.rollPull) > 0.01 ? THEME.amber : THEME.text);
+  fitText(g, pullDescription(h), x, y, rect.w - 94, 12, Math.abs(h.rollPull) > 0.01 ? THEME.amber : THEME.text);
   y += 17;
-  fitText(g, trimDescription(h), x, y, rect.w - 128, 11, THEME.text);
+  fitText(g, trimDescription(h), x, y, rect.w - 94, 11, THEME.text);
   y += 19;
   const delta = h.stallDeltaKt;
-  fitText(g, `STALL ${Math.round(toKnots(h.stallSpeed))} KT (${delta >= 0 ? '+' : ''}${delta.toFixed(0)})`, x, y, rect.w - 128, 12.5, delta > 3 ? THEME.bad : THEME.text);
+  fitText(g, `STALL ${Math.round(toKnots(h.stallSpeed))} KT (${delta >= 0 ? '+' : ''}${delta.toFixed(0)})`, x, y, rect.w - 94, 12.5, delta > 3 ? THEME.bad : THEME.text);
   y += 17;
-  fitText(g, `MASS ${Math.round(h.mass)} KG`, x, y, rect.w - 128, 11.5, THEME.text);
+  fitText(g, `MASS ${Math.round(h.mass)} KG`, x, y, rect.w - 94, 11.5, THEME.text);
   y += 16;
-  fitText(g, `BEST CLIMB ${Math.round(toFeetPerMinute(h.climbRate) / 10) * 10} FPM`, x, y, rect.w - 128, 11.5, THEME.text);
+  fitText(g, `BEST CLIMB ${Math.round(toFeetPerMinute(h.climbRate) / 10) * 10} FPM`, x, y, rect.w - 94, 11.5, THEME.text);
   y += 18;
-  fitText(g, cargo.mass > 0 ? `NET HOLDS TO ${Math.round(slideBankDegrees(cargo))} DEG BANK` : 'HOLD EMPTY', x, y, rect.w - 128, 10.5, THEME.cyan);
+  fitText(g, cargo.mass > 0 ? `NET HOLDS TO ${Math.round(slideBankDegrees(cargo))} DEG BANK` : 'HOLD EMPTY', x, y, rect.w - 94, 10.5, THEME.cyan);
 }

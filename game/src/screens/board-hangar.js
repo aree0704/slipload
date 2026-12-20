@@ -1,39 +1,24 @@
-// The board's right column: the four airframes (top-view silhouette, stall / cruise / endurance /
+// The board's right column: the four airframes (model preview, stall / cruise / endurance /
 // crates with the fitted refits applied, stat pips, the rank that unlocks each) and the refit
 // shop with each refit's price and the numbers it changes.
 
 import { el } from './screen-manager.js';
-import { silhouette } from '../hud/airframe-panel.js';
+import { hangarPreview } from './hangar-preview.js';
 import { AIRFRAMES, airframeFigures } from '../aircraft/airframe-hangar.js';
 import { REFITS, refittedSpec } from '../career/refit-catalogue.js';
 import { RANKS } from '../career/pilot-rank.js';
-
-const FULL_HEALTH = { engine: 1, leftWing: 1, rightWing: 1, tail: 1, gear: 1, airframe: 1 };
-
-function silhouetteCanvas(spec, locked) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 120;
-  canvas.height = 96;
-  canvas.style.width = '60px';
-  canvas.style.height = '48px';
-  const g = canvas.getContext('2d');
-  g.scale(2, 2);
-  g.globalAlpha = locked ? 0.35 : 1;
-  silhouette(g, 30, 22, 4.2, FULL_HEALTH, spec.engines > 1, spec.floats);
-  return canvas;
-}
 
 function pips(value) {
   return el('span.pips', {}, [0, 1, 2, 3, 4].map((i) => el(`i${i < value ? '.on' : ''}`)));
 }
 
-function airframeCard(spec, career, selected, onPick) {
+function airframeCard(renderer, spec, career, selected, onPick) {
   const open = career.airframeUnlocked(spec);
   const figures = airframeFigures(refittedSpec(spec, career.fittedRefits()));
   const stock = airframeFigures(spec);
   const stallText = figures.stallKt !== stock.stallKt ? `${figures.stallKt} KT (${figures.stallKt - stock.stallKt})` : `${figures.stallKt} KT`;
   return el(`div.airframe${selected ? '.selected' : ''}${open ? '' : '.locked'}`, { onclick: open ? () => onPick(spec.id) : null }, [
-    silhouetteCanvas(spec, !open),
+    hangarPreview(renderer, spec),
     el('div.airframe-text', {}, [
       el('div.airframe-name', { text: spec.name }),
       el('div.airframe-role', { text: open ? spec.role : `LOCKED: ${RANKS[spec.unlockRank].name}` }),
@@ -57,10 +42,10 @@ function refitRow(refit, career, onBuy) {
   ]);
 }
 
-export function buildHangarColumn(career, airframeId, onPick, onBuy) {
+export function buildHangarColumn(renderer, career, airframeId, onPick, onBuy) {
   return el('aside.board-hangar', {}, [
     el('div.panel-title', { text: `HANGAR \u00b7 ${AIRFRAMES.length} AIRFRAMES` }),
-    ...AIRFRAMES.map((spec) => airframeCard(spec, career, spec.id === airframeId, onPick)),
+    ...AIRFRAMES.map((spec) => airframeCard(renderer, spec, career, spec.id === airframeId, onPick)),
     el('div.panel-title', { text: `REFITS \u00b7 ${career.data.points} PTS TO SPEND` }),
     el('div.refit-list', {}, REFITS.map((r) => refitRow(r, career, onBuy))),
   ]);

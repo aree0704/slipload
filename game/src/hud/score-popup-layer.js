@@ -10,7 +10,7 @@ export function drawScorePopups(g, popups) {
     const pop = p.age < 0.15 ? 0.7 + (p.age / 0.15) * 0.5 : 1.2 - Math.min(0.2, (p.age - 0.15) * 1.2);
     const color = toneColor(p.tone);
     g.globalAlpha = Math.max(0, alpha);
-    const x = Math.max(420, Math.min(860, p.sx));
+    const x = Math.max(420, Math.min(900, p.sx));
     const y = Math.max(170, Math.min(470, p.sy));
     outlinedText(g, p.text, x, y, 36 * pop, color, 'center');
     if (p.tag) {

@@ -47,6 +47,7 @@ export function createScreenFlow(app, root, options) {
       screens.show(
         'board',
         buildMissionBoard({
+          renderer: app.renderer,
           career,
           counts: counts(),
           countStrip: countStrip(counts()),

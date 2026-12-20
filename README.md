@@ -102,7 +102,14 @@ The game is plain static files under `game/`. It makes no network request at run
 - `tools/layout-check.mjs` renders the cover at 1280x600, 1366x768, 1920x1080, 2048x1030, 2560x1300 and 1024x768. It reads every HUD panel's rectangle from `game/src/hud/hud-layout.js`, for both the chase and the cockpit view, and fails if two panels intersect or one leaves the screen.
 - `MAKEFUN_OUTPUT_DIR=out node main.ts` checks the screenshots and writes the hand-in.
 
-Add `?fps=1` to the address to show frames per second, draw calls and triangles in a corner.
+Add `?fps=1` to see the frame rate, draw calls and triangles during live play. Use `?fx=0` to turn off post-processing, or `?fx=0&fps=1` to see the cost difference. Both modes keep the same camera, lighting, water and HUD.
+
+### Flight view
+
+- In level flight the chase camera sits about 22° off the port quarter. It moves closer to the centreline near touchdown and pulls back in steep turns. The aircraft stays the same size as speed changes. The PP-1 carries red and white paint, wing and fuselage lettering, a helmeted pilot and a rotating propeller disc. Wingtip mist forms in tight turns.
+- Emberfall has a low golden sun. The other three regions use clear daytime skies. Three.js Sky, the key light, water highlights and shadows share a sun direction. The ground texture stores soft shadows from trees and buildings. The aircraft projects its own moving shadow.
+- Three.js Water combines a repeating normal map generated from five octaves of noise with local depth colours, foam and a 256×128 reflection of the sky and simplified land. The sea stacks sit on shallow reef shelves clear of the rescue sites and the water lane.
+- Flight frames go through EffectComposer, RenderPass, UnrealBloomPass, SMAAPass and OutputPass. Neutral tone mapping and sRGB conversion happen at output. The 2D HUD stays separate, with 240-unit side panels and a 124-unit chase instrument row on the 1280×720 design grid. The hangar caches one small render of each aircraft on the first visit.
 
 ### Performance
 
@@ -111,13 +118,15 @@ Add `?fps=1` to the address to show frames per second, draw calls and triangles 
 - **HUD canvas.** It is redrawn 20 times a second, at no more than 1920 pixels wide.
 - **HUD scaling.** The HUD scales by `min(width / 1280, height / 720)`, with every panel anchored to its edge. A window wider or taller than 16:9 gets more space between the panels, never overlap.
 
-Per frame in the shot scenes:
+Headless Chromium at 1280×720 and pixel ratio 1, measured with `node tools/perf.mjs`. Revision 3 counts the water reflection and every post-processing pass. The cover uses 3.7% more triangles than revision 2.
 
-| scene | draw calls before → after | triangles before → after |
+| Scene | Draw calls v1 → v2 → v3 | Triangles v1 → v2 → v3 |
 |---|---|---|
-| cover (canyon) | 81 → 86 | 1,481,396 → 280,238 |
-| coast | 83 → 77 | 785,969 → 242,310 |
-| cockpit (alpine) | 36 → 38 | 693,965 → 297,377 |
+| Canyon chase | 81 → 86 → 118 | 1,481,396 → 280,238 → 290,543 |
+| Coast drop | 83 → 77 → 110 | 785,969 → 242,310 → 254,607 |
+| Alpine cockpit | 36 → 38 → 57 | 693,965 → 297,377 → 306,690 |
+
+The same cover with `?shot=cover&seed=1&fx=0` used 101 calls and 290,526 triangles. For a live comparison, a nine-second sample of the first canyon sortie with `?fps=1` averaged 3.56 FPS in v2, 1.86 FPS in v3 and 2.51 FPS in v3 with `fx=0`. These are software-rendered SwiftShader measurements at 1280×720 after a four-second warm-up. Hardware GPU performance remains unmeasured.
 
 ## Source layout
 
@@ -133,7 +142,7 @@ The game's own code is in `game/src/`, in small modules, each with one job:
 
 ## Licence
 
-The game code is the author's own (see `LICENSE`). **three.js 0.185.0** is vendored under its MIT licence, as its two minified builds only: `game/vendor/three.module.min.js` and `game/vendor/three.core.min.js`.
+The game code is the author's own (see `LICENSE`). **three.js 0.185.0** is vendored under its MIT licence, including both minified builds in `game/vendor/` and the unchanged Sky, Water, EffectComposer, RenderPass, UnrealBloomPass, SMAAPass, OutputPass and supporting passes and shaders in `game/vendor/three-addons/`. The import map resolves `three` to the same local module used throughout the game.
 
 ---
 

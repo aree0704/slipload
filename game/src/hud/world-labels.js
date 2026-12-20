@@ -26,11 +26,16 @@ function tag(g, x, y, lines, color, align) {
   const h = lines.length * 15 + 6;
   const left = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
   roundRect(g, left, y, w, h, 4);
-  g.fillStyle = 'rgba(6, 16, 31, 0.84)';
+  g.fillStyle = 'rgba(6, 16, 31, 0.8)';
   g.fill();
+  // Halo belongs only to the box edge. Keep the glyphs sharp on the HUD.
+  g.save();
+  g.shadowColor = color;
+  g.shadowBlur = 6;
   g.strokeStyle = color;
   g.lineWidth = 1.5;
   g.stroke();
+  g.restore();
   for (let i = 0; i < lines.length; i++) text(g, lines[i], left + 7, y + 15 + i * 15, 12.5, i === 0 ? color : THEME.text);
   return { left, w, h };
 }
@@ -69,7 +74,7 @@ export function drawRingLabel(g, camera, width, height, target, state, speedBand
   tag(g, SCREEN.x, SCREEN.y - lines.length * 15 - 10, lines, '#ff4fb0', 'center');
 }
 
-export function drawRunwayLabels(g, camera, width, height, strips, state) {
+export function drawRunwayLabels(g, camera, width, height, strips, state, gate) {
   let nearest = null;
   let nearestDist = Infinity;
   for (const strip of strips) {
@@ -88,8 +93,12 @@ export function drawRunwayLabels(g, camera, width, height, strips, state) {
     if (SCREEN.x < 318 || SCREEN.x > width - 318 || SCREEN.y < 110 || SCREEN.y > 548) continue;
     const papi = papiReds(state, strip);
     // Keep the box clear of the tape columns; the leader line still points at the runway.
-    const lx = Math.min(width - 500, Math.max(500, SCREEN.x));
-    const ly = Math.max(150, SCREEN.y - 62);
+    let lx = Math.min(width - 450, Math.max(450, SCREEN.x));
+    if (gate?.radius && projectToHud(camera, gate.x, gate.y, gate.z, width, height, SCREEN_B)) {
+      const gx = SCREEN_B.x;
+      if (Math.abs(lx - gx) < 168) lx = gx + (gx < width / 2 ? 168 : -168);
+    }
+    const ly = Math.max(168, SCREEN.y - (gate?.radius ? 77 : 62));
     g.strokeStyle = '#ffffff';
     g.lineWidth = 1.5;
     g.beginPath();
@@ -117,7 +126,7 @@ export function drawRunwayLabels(g, camera, width, height, strips, state) {
   }
 }
 
-export function drawTouchdownMarker(g, camera, width, height, prediction) {
+export function drawTouchdownMarker(g, camera, width, height, prediction, below) {
   if (!prediction.valid) return;
   if (!projectToHud(camera, prediction.x, prediction.y + 1, prediction.z, width, height, SCREEN)) return;
   if (SCREEN.x < 330 || SCREEN.x > width - 330 || SCREEN.y < 130 || SCREEN.y > 540) return;
@@ -133,6 +142,7 @@ export function drawTouchdownMarker(g, camera, width, height, prediction) {
   g.lineTo(SCREEN.x + 8, SCREEN.y - 16);
   g.stroke();
   const label = prediction.kind === 'glide' ? 'ENGINE-OUT REACH' : prediction.kind === 'stop' ? 'STOPS HERE' : 'TOUCHDOWN';
-  outlinedText(g, `${label} ${formatDistance(prediction.distance)}`, SCREEN.x + 24, SCREEN.y + 5, 12, color);
-  void SCREEN_B;
+  const left = SCREEN.x > width - 540;
+  outlinedText(g, `${label} ${formatDistance(prediction.distance)}`, SCREEN.x + (below ? -12 : left ? -24 : 24), SCREEN.y + (below ? 34 : 5), 12, color, left ? 'right' : 'left');
+
 }

@@ -166,3 +166,24 @@
 .brief-title { font-size: 15px; }
 .brief-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brief-loadout { font-size: 11.5px; margin: 1px 0 0; }
+
+/* The hangar previews use the actual paint and gear of the four aircraft. */
+.airframe canvas {
+  width: 100px;
+  height: 64px;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 45% 60%, #6393ac, #183552);
+}
+.airframe { margin-bottom: 4px; background: #142c44; border-color: #32506e; }
+.airframe.selected { background: #324452; box-shadow: inset 3px 0 #ffc53d; }
+.airframe-name { font-size: 14px; }
+.airframe-text { min-width: 0; }
+.airframe-pips { gap: 3px; }
+.pips i { width: 5px; }
+.refit-effect { color: #c4dcef; font-size: 11px; }
+.refit { padding: 5px; }
+.sortie.locked { opacity: 0.68; }
+.sortie-foot { font-size: 9px; }
+.sortie.selected { background: #503e26; box-shadow: inset 0 0 0 1px #ffc53d; }
+.stage-band { align-items: center; text-shadow: 0 1px 3px #071526; }
+.stage-count { color: white; background: #06101fb3; padding: 2px 5px; border-radius: 4px; }

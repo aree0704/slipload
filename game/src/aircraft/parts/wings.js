@@ -33,6 +33,11 @@ export function buildWings(blueprint, materials) {
     tip.position.set(tipStart, riseAt(tipStart) + 0.02, leadAt(tipStart) - 0.015);
     tip.name = 'wing-tip';
     half.add(tip);
+    if (blueprint.racingStripes) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.16, chordAt(tipStart)), materials.accent);
+      bar.position.set(tipStart - 0.25, riseAt(tipStart) + 0.012, leadAt(tipStart) + chordAt(tipStart) / 2);
+      half.add(bar);
+    }
 
     // Aileron on the outer trailing edge, flap on the inner: thin slabs hinged at their front edge.
     const aileronSpan = w.halfSpan * 0.34;

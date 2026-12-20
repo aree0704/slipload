@@ -16,15 +16,16 @@ const CROP_RGB = CROPS.map((c) => ({ color: rgb(c.color), rows: rgb(c.rows) }));
 
 export function farmlandPaint(x, z, h, flat, out) {
   const fine = valueNoise(x / 23, z / 23, SEED);
+  const moisture = valueNoise(x / 176, z / 145, SEED + 8) + 0.2 * (fine - 0.5) - 0.24 * smoothstep(8, 130, h - FARM_WATER);
   const field = fieldAt(x, z);
   const crop = CROP_RGB[CROPS.indexOf(field.crop)];
   setColor(out, crop.color);
-  blendTo(out, crop.rows, field.rowPhase * 0.7);
+  blendTo(out, crop.rows, field.rowPhase * (0.74 + 0.26 * fine));
   blendTo(out, MARGIN, smoothstep(9, 4, field.edge));
   // Water meadows along the river and the bed itself.
   const rd = Math.abs(x - farmRiverX(z));
   blendTo(out, MEADOW, 1 - smoothstep(90, 200, rd));
   blendTo(out, RIVERBED, smoothstep(FARM_WATER + 1, FARM_WATER - 1.5, h));
   blendTo(out, CHALK, smoothstep(0.9, 0.75, flat));
-  shade(out, 0.93 + 0.12 * fine);
+  shade(out, 1.01 + 0.14 * fine - 0.25 * moisture);
 }

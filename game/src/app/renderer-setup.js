@@ -11,13 +11,13 @@ export function pixelRatioFor(cssWidth) {
   return cssWidth > WIDE_WINDOW ? 1 : Math.min(device, MAX_PIXEL_RATIO);
 }
 
-export function createRenderer(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+export function createRenderer(canvas, fx) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !fx, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.setClearColor(0xbfe2f7, 1);
-  renderer.info.autoReset = true;
+  renderer.info.autoReset = false;
   return renderer;
 }
 

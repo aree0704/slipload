@@ -20,7 +20,7 @@ function stripedTorus(radius, tube) {
     // The instance colour multiplies these: 1 keeps the gate colour, the boosted stripe turns near white.
     for (let k = 0; k < 3; k++) {
       colors[(i + k) * 3] = 1;
-      colors[(i + k) * 3 + 1] = stripe ? 1 : 5.2;
+      colors[(i + k) * 3 + 1] = stripe ? 0.12 : 6.2;
       colors[(i + k) * 3 + 2] = stripe ? 1 : 1.55;
     }
   }
@@ -44,8 +44,8 @@ function haloTexture() {
   return new THREE.CanvasTexture(canvas);
 }
 
-const NEXT = new THREE.Color(1.0, 0.16, 0.62);
-const LATER = new THREE.Color(1.0, 0.72, 0.3);
+const NEXT = new THREE.Color(1.58, 0.24, 0.70);
+const LATER = new THREE.Color(0.85, 0.38, 0.12);
 const DONE = new THREE.Color(0.3, 0.95, 0.5);
 
 // gates: [{ x, y, z, radius, heading }]. Returns the group and a per-frame update.
@@ -53,7 +53,7 @@ export function createRingGates(gates) {
   const group = new THREE.Group();
   group.name = 'ring-gates';
   const radius = gates.length ? gates[0].radius : 26;
-  const torus = stripedTorus(radius, radius * 0.085);
+  const torus = stripedTorus(radius, radius * 0.113);
   const material = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
   const mesh = new THREE.InstancedMesh(torus, material, Math.max(1, gates.length));
   mesh.name = 'ring-hoops';
@@ -102,7 +102,7 @@ export function createRingGates(gates) {
       if (gate) {
         halo.position.set(gate.x, gate.y, gate.z);
         halo.rotation.set(0, (-gate.heading * Math.PI) / 180, 0);
-        haloMaterial.opacity = 0.55 + 0.25 * Math.sin(time * 5);
+        haloMaterial.opacity = 0.4 + 0.22 * Math.sin(time * 5);
       }
     },
     dispose() {

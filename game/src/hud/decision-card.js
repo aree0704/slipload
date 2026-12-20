@@ -31,8 +31,8 @@ export function drawDecisionCard(g, rect, decisions, time) {
   text(g, 'DECISION', rect.x + 10, rect.y + 18, 14, THEME.dark);
   text(g, `${Math.ceil(active.remaining)} s`, rect.x + rect.w - 10, rect.y + 18, 15, THEME.dark, 'right');
   g.fillStyle = 'rgba(0,0,0,0.35)';
-  g.fillRect(rect.x + 94, rect.y + 5, 1.5, 15);
-  fitText(g, active.title, rect.x + 102, rect.y + 17, rect.w - 150, 11.5, THEME.dark);
+  g.fillRect(rect.x + 90, rect.y + 5, 1.5, 15);
+  fitText(g, active.title, rect.x + 97, rect.y + 17, rect.w - 141, 11.5, THEME.dark);
   bar(g, rect.x + 2, rect.y + 24, rect.w - 4, 4, active.remaining / active.seconds, THEME.bad, 'rgba(0,0,0,0.4)');
   let y = rect.y + 34;
   const rowH = (rect.h - 38) / active.options.length;
@@ -41,7 +41,7 @@ export function drawDecisionCard(g, rect, decisions, time) {
     g.fillStyle = i === active.defaultIndex ? 'rgba(88, 225, 255, 0.10)' : 'rgba(255,255,255,0.06)';
     g.fillRect(rect.x + 6, y, rect.w - 12, rowH - 4);
     keycap(g, rect.x + 11, y + 5, `${i + 1}`, 18);
-    fitText(g, option.label, rect.x + 36, y + 17, rect.w - 104, 13, THEME.text);
+    fitText(g, option.label, rect.x + 36, y + 17, i === active.defaultIndex ? rect.w - 100 : rect.w - 48, 13, THEME.text);
     if (i === active.defaultIndex) text(g, 'DEFAULT', rect.x + rect.w - 12, y + 16, 9.5, THEME.cyan, 'right');
     fitText(g, option.lines[0] || '', rect.x + 12, y + 33, rect.w - 24, 11, i === 0 ? THEME.amber : THEME.cyan);
     if (option.lines[1]) fitText(g, option.lines[1], rect.x + 12, y + 47, rect.w - 24, 11, THEME.dim);

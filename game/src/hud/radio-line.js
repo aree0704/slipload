@@ -53,7 +53,7 @@ export function drawRadioLine(g, rect, radio, time) {
   if (!line) return;
   g.globalAlpha = line.fresh ? 1 : 0.6;
   roundRect(g, rect.x, rect.y, rect.w, rect.h, 17);
-  g.fillStyle = 'rgba(9, 24, 44, 0.84)';
+  g.fillStyle = 'rgba(9, 24, 44, 0.72)';
   g.fill();
   drawDispatcherPortrait(g, rect.x + 18, rect.y + rect.h / 2, 15, line.fresh, time);
   text(g, `${radio.name}:`, rect.x + 40, rect.y + 22, 12, THEME.cyan);

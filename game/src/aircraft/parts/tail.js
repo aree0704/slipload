@@ -28,7 +28,7 @@ export function buildTail(blueprint, materials) {
   fin.position.set(0, f.y, f.z);
   fin.name = 'fin';
   group.add(fin);
-  const finTip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, f.tipChord * 0.95), materials.accent);
+  const finTip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, f.tipChord * 0.95), materials.accent);
   finTip.position.set(0, f.y + f.height - 0.1, f.z + 0.65 + f.tipChord * 0.42);
   finTip.name = 'fin-tip';
   group.add(finTip);
@@ -37,6 +37,15 @@ export function buildTail(blueprint, materials) {
   rudder.position.set(0, f.y + 0.1, f.z + f.rootChord * 0.66);
   const rudderMesh = new THREE.Mesh(new THREE.BoxGeometry(0.07, f.height * 0.86, f.rootChord * 0.34), materials.accent);
   rudderMesh.position.set(0, f.height * 0.43, f.rootChord * 0.2);
+  if (blueprint.racingStripes) {
+    rudderMesh.material = materials.body;
+    for (let i = 0; i < 2; i++) {
+      const slash = new THREE.Mesh(new THREE.BoxGeometry(0.18, i ? 0.08 : 0.24, 0.93), materials.accent);
+      slash.position.set(0, f.y + 1.08 + i * 0.25, f.z + 0.94);
+      slash.rotation.x = 0.27;
+      group.add(slash);
+    }
+  }
   rudder.add(rudderMesh);
   rudder.name = 'rudder';
   group.add(rudder);

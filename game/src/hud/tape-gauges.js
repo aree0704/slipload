@@ -2,7 +2,7 @@
 // approach-speed marks, and an altitude tape with the ground band; each boxes the current value
 // and carries the large readout above it.
 
-import { THEME, text, roundRect } from './hud-theme.js';
+import { THEME, outlinedText, text, roundRect } from './hud-theme.js';
 import { toKnots, toFeet, toFeetPerMinute } from '../core/units.js';
 
 function tapeFrame(g, rect) {
@@ -24,8 +24,8 @@ function valueBox(g, rect, label, value, unit, alignRight) {
   text(g, value, rect.x + rect.w / 2, cy + 8, 22, THEME.text, 'center');
   // Large readout above the tape.
   const x = alignRight ? rect.x + rect.w : rect.x;
-  text(g, label, x, rect.y - 34, 12, THEME.cyan, alignRight ? 'right' : 'left');
-  text(g, `${value} ${unit}`, x, rect.y - 9, 26, THEME.text, alignRight ? 'right' : 'left');
+  outlinedText(g, label, x, rect.y - 34, 12, THEME.cyan, alignRight ? 'right' : 'left');
+  outlinedText(g, `${value} ${unit}`, x, rect.y - 9, 24, THEME.text, alignRight ? 'right' : 'left');
 }
 
 export function drawSpeedTape(g, rect, state) {
@@ -65,7 +65,7 @@ export function drawSpeedTape(g, rect, state) {
   mark(vref, `VREF ${Math.round(vref)}`, THEME.cyan);
   g.restore();
   valueBox(g, rect, 'SPD', `${Math.round(kt)}`, 'KT', false);
-  text(g, `STALL ${Math.round(stall)}  G ${state.gLoad.toFixed(1)}`, rect.x, rect.y + rect.h + 15, 11.5, state.handling.stallDeltaKt > 3 ? THEME.amber : THEME.dim);
+  outlinedText(g, `STALL ${Math.round(stall)}  G ${state.gLoad.toFixed(1)}`, rect.x, rect.y + rect.h + 15, 11.5, state.handling.stallDeltaKt > 3 ? THEME.amber : THEME.dim);
 }
 
 export function drawAltitudeTape(g, rect, state, elevationOffset) {
@@ -92,7 +92,7 @@ export function drawAltitudeTape(g, rect, state, elevationOffset) {
   g.restore();
   valueBox(g, rect, 'ALT', `${Math.round(ft / 2) * 2}`, 'FT', true);
   const vs = Math.round(toFeetPerMinute(state.verticalSpeed) / 10) * 10;
-  text(g, `AGL ${Math.round(agl)}  VS ${vs > 0 ? '+' : ''}${vs}`, rect.x + rect.w, rect.y + rect.h + 15, 11.5, THEME.dim, 'right');
+  outlinedText(g, `AGL ${Math.round(agl)}  VS ${vs > 0 ? '+' : ''}${vs}`, rect.x + rect.w, rect.y + rect.h + 15, 12, THEME.text, 'right');
   // Vertical speed needle on the outer edge.
   const vy = Math.max(-rect.h / 2 + 6, Math.min(rect.h / 2 - 6, -vs * 0.07));
   g.fillStyle = vs < -700 ? THEME.bad : THEME.good;

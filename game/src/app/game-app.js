@@ -3,6 +3,7 @@
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { createRenderer, createFlightCamera, fitRenderer, drawCallCount, triangleCount } from './renderer-setup.js';
+import { createFlightComposer } from './flight-composer.js';
 import { createFlightSession } from './flight-session.js';
 import { contentCounts, countStrip } from './game-title.js';
 import { FLIGHT_DT } from '../flight/flight-step.js';
@@ -20,9 +21,11 @@ import { readControls } from '../input/control-mapper.js';
 export const HUD_RATE = 20;
 
 export function createGameApp(viewCanvas, hudCanvas) {
-  const renderer = createRenderer(viewCanvas);
+  const fx = new URLSearchParams(window.location.search).get('fx') !== '0';
+  const renderer = createRenderer(viewCanvas, fx);
   const camera = createFlightCamera();
   const scene = new THREE.Scene();
+  const composer = fx ? createFlightComposer(renderer, scene, camera) : null;
   const hud = createHudRenderer(hudCanvas);
   const keyboard = createKeyboard(window);
   const mouse = createMouseStick(viewCanvas);
@@ -57,6 +60,7 @@ export function createGameApp(viewCanvas, hudCanvas) {
     },
     resize() {
       size = fitRenderer(renderer, camera);
+      composer?.resize();
       hud.resize(size.width, size.height, renderer.getPixelRatio());
       if (session) session.stage.setViewport(size.height * renderer.getPixelRatio(), camera.fov);
     },
@@ -111,6 +115,7 @@ export function createGameApp(viewCanvas, hudCanvas) {
     // One rendered frame of the current sortie (also used by the screenshot mode). The HUD canvas
     // is redrawn only when drawHud is not false: live play asks at most HUD_RATE times a second.
     renderFrame(dt, drawHud) {
+      renderer.info.reset();
       if (!session) {
         if (world) {
           world.update(dt, performance.now() / 1000, camera);
@@ -119,7 +124,8 @@ export function createGameApp(viewCanvas, hudCanvas) {
         return;
       }
       session.frame(dt);
-      renderer.render(scene, camera);
+      if (composer) composer.render(dt);
+      else renderer.render(scene, camera);
       this.debug.calls = drawCallCount(renderer);
       this.debug.triangles = triangleCount(renderer);
       if (drawHud !== false) hud.draw(session.view);

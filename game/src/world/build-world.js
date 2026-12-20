@@ -5,6 +5,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { createTerrainGrid } from '../terrain/terrain-grid.js';
 import { flattenAirstrips, stripAt, stripWeight } from '../terrain/airstrip-flatten.js';
 import { bakeAlbedo } from '../terrain/albedo-bake.js';
+import { castShadows } from "../terrain/cast-shadows.js";
 import { createTerrainMaterial } from '../terrain/terrain-material.js';
 import { buildTerrainMesh } from '../terrain/terrain-mesh.js';
 import { buildRunwayMeshes } from '../terrain/runway-mesh.js';
@@ -27,7 +28,7 @@ function paintWithAprons(region) {
       if (strip.water) continue;
       if (Math.abs(x - strip.x) > strip.length || Math.abs(z - strip.z) > strip.length) continue;
       const w = stripWeight(strip, x, z);
-      if (w > 0) blendTo(out, apron, Math.min(1, w * 1.6) * 0.85);
+      if (w > 0) blendTo(out, apron, Math.min(1, w * 1.35) * 0.64);
     }
   };
 }
@@ -44,12 +45,13 @@ export function buildWorld(region) {
   const albedo = bakeAlbedo(painted, grid);
   const terrainMaterial = createTerrainMaterial(region, albedo.texture);
   const terrain = buildTerrainMesh(grid, painted, terrainMaterial);
-  const water = createWaterSurface(region, grid);
   const sky = createSkyDome(region.sky);
+  const water = createWaterSurface(region, grid, albedo.texture, sky.mesh);
   const clouds = createCloudField(region.sky, region.seed);
   const lights = createSunLight(region.sky);
   const builder = createScatterBuilder();
   region.populate(builder, grid, rng, region);
+  castShadows(albedo, builder, region.sky);
   const scatter = builder.build();
   const runways = buildRunwayMeshes(region.airstrips);
 

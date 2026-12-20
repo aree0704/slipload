@@ -1,5 +1,5 @@
 // Hands in SLIPLOAD (Node 22, standard library only): a bush-freight flying game in three.js
-// (0.185.0, MIT, vendored as minified builds under game/vendor/) where unsecured cargo slides when
+// (0.185.0, MIT, local builds and add-ons under game/vendor/) where unsecured cargo slides when
 // you bank or pitch hard, moving the centre of gravity so the aircraft pulls, trims and stalls
 // differently. The game is game/, static files a desktop browser loads offline. This program
 // checks the screenshots (3 or 4 JPEG or PNG files, the cover first by name), copies game/ and

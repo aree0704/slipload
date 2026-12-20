@@ -25,6 +25,8 @@ void main() {
   if (r > 1.0) discard;
   float soft = 1.0 - r;
   gl_FragColor = vec4(vColor.rgb, vColor.a * soft * soft);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }
 `;
 

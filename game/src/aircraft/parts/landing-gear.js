@@ -56,7 +56,7 @@ export function buildLandingGear(blueprint, materials) {
   }
   if (gear.type === 'tailwheel') {
     const t = gear.tail;
-    const spring = new THREE.Mesh(strutBetween([0, t[1] + 0.4, t[2] - 0.5], [0, t[1] - 0.6, t[2]], 0.035, 1.5), materials.trim);
+    const spring = new THREE.Mesh(strutBetween([0, t[1] + 0.09, t[2] - 0.5], [0, t[1] - 0.6, t[2]], 0.035, 1.5), materials.trim);
     spring.name = 'tailwheel-spring';
     const tw = wheel(gear.tailRadius, 0.1, materials);
     tw.position.set(0, t[1] - 0.72, t[2] + 0.02);

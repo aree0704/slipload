@@ -23,9 +23,14 @@ export function rockSpireGeometry(colors) {
 // A wide sea stack with a grassy top.
 export function seaStackGeometry() {
   return mergeParts([
-    cylinder(7.5, 10, 12, 7, 0, -4, 0, 0x8c7a66),
-    cylinder(6.2, 7.5, 12, 7, 0, 8, 0, 0xa08c74),
-    cylinder(5.0, 6.2, 8, 7, 0, 20, 0, 0x94806a),
-    cylinder(4.2, 5.0, 1.6, 7, 0, 28, 0, 0x5fa648),
+    blob(1, 1, 12, 5, 10, -1, 0, 0, 0xc29b75),
+    cylinder(7.5, 10, 12, 7, 0, -4, 0, 0xe2c29a),
+    cylinder(6.2, 7.5, 12, 7, 0, 8, 0, 0xf6e1ba),
+    cylinder(5.0, 6.2, 8, 7, 0, 20, 0, 0xb9a387),
+    blob(1, 0, 7, 14, 6, -4, 6, 2, 0xd8c3b3),
+    blob(1, 0, 5, 10, 7, 6, 5, -1, 0xafa19a),
+    blob(1, 1, 6.2, 2.8, 5.8, 0, 28, 0, 0x98db42),
+    blob(1, 0, 4, 3, 4, 2, 29, 1, 0x60ac42),
+    blob(1, 0, 5, 2, 4, -5, 18, 2, 0x6fc439),
   ]);
 }

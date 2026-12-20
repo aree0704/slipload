@@ -18,7 +18,7 @@ export function buildCockpitFrame(blueprint, materials) {
     const s = fuselageSectionAt(blueprint.fuselage, z);
     stations.push({ z, w: s.w * 0.96, h: 0.5, y: Math.min(top - 0.25, s.y + s.h / 2 - 0.25) });
   }
-  const hood = new THREE.Mesh(loftBody(stations, 8, 0.6), materials.body);
+  const hood = new THREE.Mesh(loftBody(stations, 8, 0.6), materials.hood);
   hood.name = 'engine-hood';
   group.add(hood);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.03, panelZ - nose - 0.3), materials.accent);

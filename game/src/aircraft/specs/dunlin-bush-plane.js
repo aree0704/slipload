@@ -40,7 +40,7 @@ export const dunlinBushPlane = {
   neverExceed: 82,
   cargoSlots: 6,
   waterTank: 0,
-  livery: { body: 0xf4efe2, accent: 0xe8452c, trim: 0x1f3a5f, prop: 0x2a2a2e },
+  livery: { body: 0xf02214, accent: 0xfffbef, trim: 0x202b42, prop: 0x2a2a2e },
   stats: { speed: 3, agility: 4, range: 3, toughness: 5 },
   unlockRank: 0,
 };

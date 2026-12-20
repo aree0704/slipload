@@ -29,7 +29,7 @@ export function createScorePopups() {
         if (behind) {
           if (!p.pinned) {
             p.pinned = true;
-            p.pinX = width * 0.62;
+            p.pinX = width * 0.66;
             p.pinY = height * 0.36;
           }
         }

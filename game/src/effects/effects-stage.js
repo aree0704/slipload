@@ -23,6 +23,8 @@ export function createEffectsStage(world, seed) {
   const markers = createGroundMarkers();
   const drops = createFallingObjects();
   const shadow = createGroundShadow(world.region.sky.sunDirection);
+  const tip = new THREE.Vector3();
+  const mist = { life: 0.38, size: 0.26, endSize: 1.2, a: 0, gravity: 0.4, drag: 2, r: 0.88, g: 0.96, b: 1 };
   const rng = createRng((seed || 1) * 977 + 5);
   group.add(shadow.mesh, markers.group, drops.group, smoke.points, flames.points);
   let crashShown = false;
@@ -63,6 +65,15 @@ export function createEffectsStage(world, seed) {
       if (!state.crashed) {
         NOSE.set(0, 0, -2.4).applyQuaternion(state.quat).add(state.pos);
         emitEngineSmoke(smoke, rng, NOSE, state.vel, state.health.engine);
+        if (!state.onGround && state.airspeed > 28 && Math.abs(state.bank) > 0.42) {
+          mist.a = Math.min(0.34, (Math.abs(state.bank) - 0.42) * 0.85);
+          for (let side = -1; side <= 1; side += 2) {
+            tip.set(state.spec.wingSpan * 0.5 * side, state.spec.layout === "highWing" ? 1 : -0.3, 0.55).applyQuaternion(state.quat).add(state.pos);
+            mist.x = tip.x; mist.y = tip.y; mist.z = tip.z;
+            mist.vx = state.vel.x * 0.38; mist.vy = state.vel.y * 0.38; mist.vz = state.vel.z * 0.38;
+            smoke.spawn(mist);
+          }
+        }
       }
       drops.update(dt, env, wind);
       flames.update(dt);

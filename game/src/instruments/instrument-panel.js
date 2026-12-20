@@ -53,12 +53,12 @@ export function drawInstrumentPanel(g, rect, view, cockpit) {
   const space = rect.y + rect.h - top - 6;
   const r = Math.min(space / 2 - 3, cockpit ? 74 : 58);
   const cy = top + space / 2 + 1;
-  const six = 6 * (r * 2 + 10);
-  const engineR = r * 0.52;
+  const gap = r * 2 + (cockpit ? 10 : 19);
+  const six = 6 * gap;
+  const engineR = r * 0.46;
   // Centre the whole row: levers, the six, then the engine cluster.
   const groupW = 84 + six + 22 + engineR * 4 + 8;
   const startX = rect.x + (rect.w - groupW) / 2 + 84 + r + 5;
-  const gap = r * 2 + 10;
   drawAirspeedIndicator(g, startX, cy, r, state);
   drawAttitudeIndicator(g, startX + gap, cy, r, state);
   drawAltimeter(g, startX + gap * 2, cy, r, state, view.elevationOffset);
@@ -70,8 +70,9 @@ export function drawInstrumentPanel(g, rect, view, cockpit) {
   drawTachometer(g, ex, cy - engineR - 3, engineR, state);
   drawFuelGauge(g, ex, cy + engineR + 3, engineR, state);
   drawOilGauge(g, ex + engineR * 2 + 8, cy - engineR - 3, engineR, state);
+  const plateX = ex + engineR * 2 + (cockpit ? 14 : 28);
   // Company plate under the oil gauge.
-  text(g, 'PELICAN POST', ex + engineR * 2 + 8, cy + engineR - 4, 9.5, '#9fb6cc', 'center');
-  text(g, state.spec.registration, ex + engineR * 2 + 8, cy + engineR + 12, 13, '#ffc53d', 'center');
-  drawLevers(g, startX - r - 78, top + 12, space - 30, state);
+  text(g, 'PELICAN POST', plateX, cy + engineR - 4, 9.5, '#9fb6cc', 'center');
+  text(g, state.spec.registration, plateX, cy + engineR + 11, 13, '#ffc53d', 'center');
+  drawLevers(g, startX - r - 78, top + 12, space - 27, state);
 }

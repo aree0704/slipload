@@ -8,7 +8,7 @@ export function createSunLight(sky) {
   const sun = new THREE.DirectionalLight(sky.sunColor, 2.4 * sky.sunStrength);
   sun.position.fromArray(sky.sunDirection).normalize().multiplyScalar(1000);
   sun.name = 'sun';
-  const fill = new THREE.HemisphereLight(sky.zenith, sky.groundBounce ?? 0x8a7a5a, 1.5 * sky.ambientStrength);
+  const fill = new THREE.HemisphereLight(0xcde5ff, sky.groundBounce ?? 0x8a7a5a, 2.3 * sky.ambientStrength);
   fill.name = 'sky-fill';
   group.add(sun, fill);
   return { group, sun, fill };

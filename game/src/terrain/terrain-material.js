@@ -32,6 +32,8 @@ uniform float uStrata;
 uniform float uStrataScale;
 uniform float uFacet;
 uniform float uSnowLine;
+uniform float uDaylight;
+uniform float uAlpine;
 varying vec3 vWorld;
 varying vec3 vNormal;
 varying vec3 vTint;
@@ -52,7 +54,8 @@ void main() {
   vec2 uv = (vWorld.xz + uCore) / (2.0 * uCore);
   float edge = max(abs(vWorld.x), abs(vWorld.z));
   float inside = 1.0 - smoothstep(uCore * 0.97, uCore, edge);
-  vec3 base = mix(vTint, texture2D(uAlbedo, uv).rgb, inside);
+  vec4 ground = texture2D(uAlbedo, uv);
+  vec3 base = mix(vTint, ground.rgb, inside);
 
   vec3 facet = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
   vec3 n = normalize(mix(normalize(vNormal), facet, uFacet));
@@ -70,10 +73,22 @@ void main() {
   base *= mix(1.0, 0.86 + 0.28 * grain, 1.0 - smoothstep(200.0, 1500.0, dist));
   base *= 0.93 + 0.14 * coarse;
 
+  // Tiny flower clusters on low grass and broken talus at the base of rock faces.
+  if (uAlpine > 0.5) {
+    float grass = smoothstep(0.035, 0.18, base.g - base.r) * (1.0 - smoothstep(160., 620., dist));
+    float heads = smoothstep(0.64, 0.83, grain) * smoothstep(0.45, 0.68, coarse);
+    base = mix(base, vec3(1., 0.81, 0.34), grass * heads);
+    float scree = smoothstep(0.055, 0.27, steep) * (1. - smoothstep(0.28, 0.52, steep));
+    base = mix(base, vec3(0.58, 0.51, 0.47), scree * smoothstep(0.51, 0.76, coarse) * (1. - snow));
+  }
   float diffuse = max(dot(n, uSunDir), 0.0);
   float wrap = max(dot(normalize(vNormal), uSunDir) * 0.5 + 0.5, 0.0);
   vec3 lit = base * (uAmbient + uSunColor * (0.75 * diffuse + 0.25 * wrap));
-  gl_FragColor = vec4(applyHaze(lit, dist), 1.0);
+  lit *= 1.0 - 0.115 * uDaylight;
+  lit *= mix(vec3(1.0), vec3(0.22, 0.34, 0.56), (1.0 - ground.a) * inside);
+  gl_FragColor = sRGBTransferEOTF(vec4(applyHaze(lit, dist), 1.0));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }
 `;
 
@@ -93,6 +108,8 @@ export function createTerrainMaterial(region, albedoTexture) {
       uStrataScale: { value: look.strataScale },
       uFacet: { value: look.facet },
       uSnowLine: { value: look.snowLine ?? 99999 },
+      uDaylight: { value: region.sky.sunDirection[1] > 0.2 ? 1 : 0 },
+      uAlpine: { value: region.id === 'alpine' ? 1 : 0 },
     },
     hazeUniforms(region.sky),
   );

@@ -68,6 +68,9 @@ export function createScatterBuilder() {
       }
       list.push({ x, y, z, scale: scale ?? 1, turn: turn ?? 0, tint: tint ?? 0xffffff, stretch: stretch ?? 1 });
     },
+    forEachPlacement(visit) {
+      for (const [kind, list] of lists) for (const item of list) visit(kind, item);
+    },
     count(kind) {
       const list = lists.get(kind);
       return list ? list.length : 0;

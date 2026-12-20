@@ -26,7 +26,7 @@ uniform float uFogNear;
 uniform float uFogFar;
 vec3 applyHaze(vec3 color, float dist) {
   float f = clamp((dist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
-  return mix(color, uFogColor, f * f * 0.92);
+  return mix(color, uFogColor, f * (0.7 + 0.3 * f));
 }
 `;
 

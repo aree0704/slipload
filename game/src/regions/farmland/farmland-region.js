@@ -27,7 +27,7 @@ export const farmlandRegion = {
     hazeFar: 10500,
     sunColor: 0xfff0d4,
     sunStrength: 1.08,
-    sunDirection: [-0.5, 0.68, -0.52],
+    sunDirection: [-0.72, 0.55, -0.68],
     ambient: 0xd8ebff,
     ambientStrength: 0.66,
     groundBounce: 0xb8c890,

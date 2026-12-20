@@ -2,14 +2,26 @@
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { bakeDepthTexture } from './depth-texture.js';
-import { createWaterMaterial } from './water-material.js';
+import { Water } from '../../vendor/three-addons/objects/Water.js';
+import { waveNormals } from './wave-normals.js';
+import { reflectedLandscape } from './reflected-landscape.js';
+import { shadeWater } from './water-material.js';
 
-export function createWaterSurface(region, grid) {
+export function createWaterSurface(region, grid, albedo, sky) {
   const depthTexture = bakeDepthTexture(grid, region.waterLevel);
-  const material = createWaterMaterial(region, depthTexture);
+  const normals = waveNormals();
+  const reflected = reflectedLandscape(grid, albedo, sky);
   const geometry = new THREE.PlaneGeometry(26000, 26000, 1, 1);
-  geometry.rotateX(-Math.PI / 2);
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new Water(geometry, {
+    textureWidth: 256, textureHeight: 128, waterNormals: normals,
+    sunDirection: new THREE.Vector3().fromArray(region.sky.sunDirection).normalize(),
+    sunColor: region.sky.sunColor, waterColor: region.water.mid, distortionScale: 2.8,
+  });
+  mesh.rotation.x = -Math.PI / 2;
+  const { material } = mesh;
+  shadeWater(material, region, depthTexture);
+  const mirror = mesh.onBeforeRender;
+  mesh.onBeforeRender = (renderer, scene, camera) => mirror.call(mesh, renderer, reflected.scene, camera);
   mesh.position.y = region.waterLevel;
   mesh.name = `water-${region.id}`;
   mesh.frustumCulled = false;
@@ -17,10 +29,13 @@ export function createWaterSurface(region, grid) {
     mesh,
     material,
     update(time) {
-      material.uniforms.uTime.value = time;
+      material.uniforms.time.value = time;
     },
     dispose() {
       geometry.dispose();
+      material.uniforms.mirrorSampler.value.renderTarget?.dispose();
+      reflected.dispose();
+      normals.dispose();
       material.dispose();
       depthTexture.dispose();
     },

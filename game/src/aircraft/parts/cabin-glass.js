@@ -27,6 +27,7 @@ export function buildCabinGlass(blueprint, materials) {
       pane.position.set((s.w / 2 - 0.005) * side, s.y, s.z);
       pane.name = 'side-window';
       group.add(pane);
+      if (blueprint.crew && s === win.side[0]) crewWindow(group, pane, side, materials);
     }
   }
   if (blueprint.canopy) {
@@ -52,4 +53,26 @@ export function buildCabinGlass(blueprint, materials) {
     group.add(hoop);
   }
   return group;
+}
+
+// Raised side glazing on the freight cab. The seat, pilot and headset sit inside
+// the window recess, in front of the opaque inner cabin wall.
+function crewWindow(group, pane, side, materials) {
+  const place = (name, material, x, y, z, w, h, length) => {
+    const shape = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 7), material);
+    shape.scale.set(w, h, length);
+    shape.position.set(side * x, y, z);
+    shape.name = name;
+    group.add(shape);
+  };
+  place('pilot-jacket', materials.helmet, 0.66, 0.33, -0.14, 0.096, 0.22, 0.23);
+  place('pilot', materials.skin, 0.67, 0.52, -0.26, 0.116, 0.163, 0.15);
+  place('flight-helmet', materials.helmet, 0.68, 0.647, -0.23, 0.145, 0.166, 0.198);
+  place('ear-cup', materials.dark, 0.79, 0.56, -0.18, 0.04, 0.08, 0.07);
+  pane.material = materials.windshield;
+  pane.position.x = side * 0.84;
+  pane.scale.set(0.5, 1.23, 1);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.74, 1), materials.glass);
+  frame.position.set(side * 0.57, 0.46, -0.25);
+  group.add(frame);
 }

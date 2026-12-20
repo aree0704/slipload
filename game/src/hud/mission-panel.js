@@ -14,7 +14,7 @@ export function drawMissionPanel(g, rect, view) {
   let y = rect.y + 18;
   const number = mission.number < 10 ? `0${mission.number}` : `${mission.number}`;
   text(g, `SORTIE ${number} / ${view.missionTotal}`, x, y, 12, THEME.cyan);
-  text(g, view.typeInfo.label, rect.x + rect.w - 10, y, 11, THEME.amber, 'right');
+  fitText(g, view.typeInfo.label, rect.x + rect.w - 10, y, 106, 11, THEME.amber, 'right');
   y += 22;
   fitText(g, mission.name, x, y, rect.w - 20, 20, THEME.text);
   y += 15;
@@ -24,8 +24,8 @@ export function drawMissionPanel(g, rect, view) {
 
   const p = rule.panel(state);
   y += 26;
-  text(g, `${p.counterLabel} ${p.done} / ${p.total}`, x, y, 21, THEME.amber);
-  if (p.tag) pill(g, rect.x + rect.w - 118, y - 17, 108, 20, THEME.gold, p.tag, THEME.dark, 12.5);
+  fitText(g, `${p.counterLabel} ${p.done} / ${p.total}`, x, y, p.tag ? 125 : rect.w - 18, 20, THEME.amber);
+  if (p.tag) pill(g, rect.x + rect.w - 100, y - 17, 90, 20, THEME.gold, p.tag, THEME.dark, 12.5);
   y += 10;
   const dots = p.dots || [];
   const n = Math.max(dots.length, 1);
@@ -38,7 +38,7 @@ export function drawMissionPanel(g, rect, view) {
   const target = rule.target(state);
   if (target) {
     const d = Math.hypot(target.x - state.pos.x, target.z - state.pos.z);
-    text(g, `NEXT ${target.name}`, x, y, 11.5, THEME.dim);
+    fitText(g, `NEXT ${target.name}`, x, y, rect.w - 95, 11.5, THEME.dim);
     text(g, formatDistance(d), rect.x + rect.w - 10, y, 13, THEME.text, 'right');
   }
   y += 15;

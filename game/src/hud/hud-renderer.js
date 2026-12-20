@@ -53,9 +53,9 @@ export function createHudRenderer(canvas) {
       const cockpit = view.cockpit;
 
       view.popups.project(view.camera, gridWidth, gridHeight);
-      drawRunwayLabels(g, view.camera, gridWidth, gridHeight, view.world.strips, state);
+      drawRunwayLabels(g, view.camera, gridWidth, gridHeight, view.world.strips, state, target);
       drawRingLabel(g, view.camera, gridWidth, gridHeight, rule.target(state), state, view.mission.params ? view.mission.params.speedBand : null);
-      drawTouchdownMarker(g, view.camera, gridWidth, gridHeight, view.prediction);
+      drawTouchdownMarker(g, view.camera, gridWidth, gridHeight, view.prediction, !cockpit && !target?.radius);
       drawScorePopups(g, view.popups);
 
       drawTopBar(g, LAYOUT.topBar, view.countStrip);

@@ -2,16 +2,16 @@
 
 export const THEME = {
   font: '"Trebuchet MS", "DejaVu Sans", Verdana, sans-serif',
-  panel: 'rgba(9, 24, 44, 0.82)',
+  panel: 'rgba(4, 16, 34, 0.72)',
   panelSolid: '#0b1c33',
-  panelEdge: 'rgba(120, 200, 255, 0.55)',
+  panelEdge: 'rgba(147, 221, 255, 0.9)',
   text: '#f2f8ff',
-  dim: '#a9c3dc',
+  dim: '#c9deef',
   amber: '#ffc53d',
   cyan: '#58e1ff',
   good: '#4ef08a',
   warn: '#ffb02e',
-  bad: '#ff5a4f',
+  bad: '#ff7964',
   gold: '#ffd84a',
   dark: '#06101f',
 };
@@ -82,7 +82,7 @@ export function pill(g, x, y, w, h, fill, label, labelColor, size) {
   roundRect(g, x, y, w, h, h / 2);
   g.fillStyle = fill;
   g.fill();
-  text(g, label, x + w / 2, y + h / 2 + (size || 12) * 0.36, size || 12, labelColor || THEME.dark, 'center');
+  fitText(g, label, x + w / 2, y + h / 2 + (size || 12) * 0.36, w - 6, size || 12, labelColor || THEME.dark, 'center');
 }
 
 export function keycap(g, x, y, label, width) {
@@ -105,14 +105,17 @@ export function toneColor(tone) {
   return tone === 'good' ? THEME.good : tone === 'bad' ? THEME.bad : tone === 'gold' ? THEME.gold : THEME.warn;
 }
 
-// Shrinks the font until the string fits the width; returns the size used.
+// Condense long captions horizontally first, keeping the cap height legible.
 export function fitText(g, str, x, y, maxWidth, size, color, align) {
   let s = size;
   g.font = fontOf(s);
-  while (s > 8 && g.measureText(str).width > maxWidth) {
+  while (s > 11 && g.measureText(str).width > maxWidth * 1.22) {
     s -= 0.5;
     g.font = fontOf(s);
   }
-  text(g, str, x, y, s, color, align);
+  g.textAlign = align || 'left';
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = color || THEME.text;
+  g.fillText(str, x, y, maxWidth);
   return s;
 }

@@ -2,7 +2,7 @@
 // white houses with boats and a jetty, the lighthouse on the headland, sea stacks off its cliffs,
 // buoys marking the channel and the airfield.
 
-import { coastShoreX, HEADLAND, HARBOUR } from './coast-heights.js';
+import { coastShoreX, HEADLAND, HARBOUR, STACKS } from './coast-heights.js';
 import { scatterField, scatterCluster } from '../../scatter/scatter-placement.js';
 import { dressAirstrip, nearAnyStrip } from '../airstrip-dressing.js';
 import { CORE_HALF } from '../../terrain/terrain-grid.js';
@@ -55,10 +55,8 @@ export function populateCoast(builder, grid, rng, region) {
   // Lighthouse on the headland's seaward tip and sea stacks off it.
   const lx = HEADLAND.x + 560;
   builder.add('lighthouse', lx, grid.heightAt(lx, HEADLAND.z) - 0.5, HEADLAND.z, 1.6, Math.PI);
-  for (let i = 0; i < 9; i++) {
-    const x = HEADLAND.x + 760 + rng.range(-60, 260);
-    const z = HEADLAND.z + rng.range(-420, 420);
-    builder.add('seaStack', x, Math.min(grid.heightAt(x, z), water - 2), z, rng.range(0.8, 1.6), rng.range(0, 6.28), 0xffffff, rng.range(0.8, 1.5));
+  for (const [x, z, size, stretch] of STACKS) {
+    builder.add('seaStack', x, water - 1, z, size, rng.range(0, Math.PI * 2), 0xffffff, stretch);
   }
   for (const strip of strips) if (!strip.water) dressAirstrip(builder, strip, rng, { side: strip.dressSide ?? 1, cabins: 3, cabinKind: 'townHouse' });
 }

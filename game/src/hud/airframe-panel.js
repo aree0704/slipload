@@ -43,25 +43,25 @@ export function drawAirframePanel(g, rect, state) {
   for (const part of PARTS) worst = Math.min(worst, health[part]);
   panel(g, rect.x, rect.y, rect.w, rect.h, 'AIRFRAME', worst < 0.6 ? THEME.bad : worst < 0.9 ? THEME.amber : null);
   text(g, state.spec.name, rect.x + rect.w - 10, rect.y + 18, 11, THEME.dim, 'right');
-  silhouette(g, rect.x + 60, rect.y + 86, 8.6, health, state.spec.engines > 1, state.spec.floats);
-  const x = rect.x + 122;
+  silhouette(g, rect.x + 43, rect.y + 86, 6.3, health, state.spec.engines > 1, state.spec.floats);
+  const x = rect.x + 86;
   let y = rect.y + 38;
   for (const part of PARTS) {
     const value = health[part];
     const color = healthColor(value);
     text(g, PART_LABELS[part], x, y, 11, THEME.text);
-    text(g, `${Math.round(value * 100)}%`, x + 102, y, 11.5, color, 'right');
+    text(g, `${Math.round(value * 100)}%`, x + 103, y, 11.5, color, 'right');
     g.fillStyle = 'rgba(255,255,255,0.14)';
-    g.fillRect(x + 107, y - 8, 56, 7);
+    g.fillRect(x + 108, y - 8, 37, 7);
     g.fillStyle = color;
-    g.fillRect(x + 107, y - 8, 56 * value, 7);
+    g.fillRect(x + 108, y - 8, 37 * value, 7);
     y += 12;
     const effect = partEffect(part, value, state.handling);
     if (effect) {
-      fitText(g, `\u2192 ${effect}`, x + 6, y, 160, 10.5, color);
+      fitText(g, `\u2192 ${effect}`, x + 6, y, 141, 11.5, color);
       y += 12;
     } else {
-      y += 3;
+      y += 6;
     }
   }
 }

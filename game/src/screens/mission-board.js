@@ -28,7 +28,7 @@ function sortieCard(mission, career, selected, onSelect) {
     el('div.sortie-name', { text: mission.name }),
     el('div.sortie-objective', { text: mission.objective }),
     el('div.sortie-foot', {}, [
-      el('span', { text: mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} CRATES ${mission.cargo.mass} KG` : mission.type === 'waterBombing' ? 'WATER TANK' : mission.type === 'cropDusting' ? 'CHEM HOPPER' : 'NO FREIGHT' }),
+      el('span', { text: mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} PCS · ${mission.cargo.mass} KG` : mission.type === 'waterBombing' ? 'WATER TANK' : mission.type === 'cropDusting' ? 'CHEM HOPPER' : 'NO FREIGHT' }),
       el('span.sortie-best', { text: best ? `BEST ${best.score}` : open ? `GOLD ${mission.medals.gold}` : 'LOCKED' }),
     ]),
   ]);
@@ -42,7 +42,7 @@ function stageBand(region, career, selectedId, onSelect) {
   return el('section.stage', {}, [
     el('div.stage-band', { style: { background: `linear-gradient(90deg, ${a}, ${b} 60%, ${c})` } }, [
       el('span.stage-name', { text: region.name }),
-      el('span.stage-sub', { text: region.blurb || '' }),
+      el('span.stage-sub', { text: region.tagline || region.blurb || '' }),
       el('span.stage-count', { text: `${medals} / ${missions.length} MEDALLED` }),
     ]),
     // Four to a row; a stage with five keeps them on one row so the board still fits the screen.
@@ -99,7 +99,7 @@ export function buildMissionBoard(options) {
         ...REGIONS.map((r) => stageBand(r, career, selected.id, options.onSelect)),
         briefPanel(selected, options.onFly),
       ]),
-      buildHangarColumn(career, options.airframeId, options.onAirframe, options.onBuy),
+      buildHangarColumn(options.renderer, career, options.airframeId, options.onAirframe, options.onBuy),
     ]),
   ]);
   return root;
