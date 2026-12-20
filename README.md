@@ -98,7 +98,26 @@ The game is plain static files under `game/`. It makes no network request at run
 - `tools/flight-check.mjs` checks the flight model of every airframe in Node.
 - `tools/mission-check.mjs` starts every sortie, draws its HUD and flies it hands-off for 400 steps.
 - `tools/rule-check.mjs <ids>` flies sorties with the autopilot aimed at each rule's own target and drops on the rule's cue, to exercise the scoring.
+- `tools/perf.mjs` prints draw calls and triangles for each flight shot scene, split into near scatter, far scatter and world meshes.
+- `tools/layout-check.mjs` renders the cover at 1280x600, 1366x768, 1920x1080, 2048x1030, 2560x1300 and 1024x768. It reads every HUD panel's rectangle from `game/src/hud/hud-layout.js`, for both the chase and the cockpit view, and fails if two panels intersect or one leaves the screen.
 - `MAKEFUN_OUTPUT_DIR=out node main.ts` checks the screenshots and writes the hand-in.
+
+Add `?fps=1` to the address to show frames per second, draw calls and triangles in a corner.
+
+### Performance
+
+- **Scatter detail.** Each busy scatter kind draws the full model within 600 m of the camera. Beyond that it draws a four-triangle stand-in in the kind's own colour, out to 4.2 km for trees and 2.1 km for small objects. Each kind is two instanced meshes, and their instance lists are refilled from precomputed matrices every 100 m flown.
+- **Pixel ratio.** The renderer drops to a pixel ratio of 1 when the window is wider than 1600 CSS pixels.
+- **HUD canvas.** It is redrawn 20 times a second, at no more than 1920 pixels wide.
+- **HUD scaling.** The HUD scales by `min(width / 1280, height / 720)`, with every panel anchored to its edge. A window wider or taller than 16:9 gets more space between the panels, never overlap.
+
+Per frame in the shot scenes:
+
+| scene | draw calls before → after | triangles before → after |
+|---|---|---|
+| cover (canyon) | 81 → 86 | 1,481,396 → 280,238 |
+| coast | 83 → 77 | 785,969 → 242,310 |
+| cockpit (alpine) | 36 → 38 | 693,965 → 297,377 |
 
 ## Source layout
 
