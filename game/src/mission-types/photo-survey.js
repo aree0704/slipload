@@ -20,8 +20,11 @@ export function createPhotoSurveyRule(mission, ctx) {
   rule.current = 0;
   rule.sharp = 0;
 
+  // The camera line is a track over the ground, so in a crosswind you crab: the box judges the
+  // ground track, not where the nose points.
   function errors(state, p) {
-    let dh = (state.heading - p.heading) % 360;
+    const track = state.groundSpeed > 5 ? (Math.atan2(state.vel.x, -state.vel.z) * 180) / Math.PI : state.heading;
+    let dh = (track - p.heading) % 360;
     if (dh > 180) dh -= 360;
     if (dh < -180) dh += 360;
     return { heading: dh, alt: state.pos.y - p.altitude, bank: (state.bank * 180) / Math.PI };
@@ -66,7 +69,7 @@ export function createPhotoSurveyRule(mission, ctx) {
       done: Math.min(rule.current + 1, points.length),
       total: points.length,
       dots: points.map((p, i) => (p.done ? (p.sharp ? 'hit' : 'miss') : i === rule.current ? 'next' : 'todo')),
-      lines: [`BOX \u00b1${tolHeading}\u00b0 HDG  \u00b1${Math.round(toFeet(tolAlt))} FT  \u00b1${tolBank}\u00b0 BANK   ${formatClock(rule.elapsed)}`],
+      lines: [`BOX \u00b1${tolHeading}\u00b0 TRACK  \u00b1${Math.round(toFeet(tolAlt))} FT  \u00b1${tolBank}\u00b0 BANK   ${formatClock(rule.elapsed)}`],
       tag: rule.sharp ? `${rule.sharp} SHARP` : '',
     };
   };
@@ -83,10 +86,10 @@ export function createPhotoSurveyRule(mission, ctx) {
     const e = errors(state, p);
     if (d > 900) {
       const turn = bearingError(state, p.x, p.z);
-      return { text: `SET UP: ${Math.round(Math.abs(turn))}\u00b0 ${turn > 0 ? 'RIGHT' : 'LEFT'}, THEN HDG ${Math.round(p.heading)} AT ${Math.round(toFeet(p.altitude))} FT`, tone: 'warn' };
+      return { text: `SET UP: ${Math.round(Math.abs(turn))}\u00b0 ${turn > 0 ? 'RIGHT' : 'LEFT'}, THEN TRACK ${Math.round(p.heading)} AT ${Math.round(toFeet(p.altitude))} FT`, tone: 'warn' };
     }
     if (Math.abs(e.alt) > tolAlt) return { text: `${e.alt > 0 ? 'DESCEND' : 'CLIMB'} ${Math.round(toFeet(Math.abs(e.alt)))} FT FOR THE FRAME`, tone: 'warn' };
-    if (Math.abs(e.heading) > tolHeading) return { text: `HEADING ${Math.round(p.heading)}: ${Math.round(Math.abs(e.heading))}\u00b0 OFF`, tone: 'warn' };
+    if (Math.abs(e.heading) > tolHeading) return { text: `TRACK ${Math.round(p.heading)}: ${Math.round(Math.abs(e.heading))}\u00b0 OFF, CRAB INTO THE WIND`, tone: 'warn' };
     if (Math.abs(e.bank) > tolBank) return { text: 'WINGS LEVEL FOR THE FRAME', tone: 'warn' };
     return { text: `IN THE BOX \u00b7 FRAME IN ${Math.round(d)} M`, tone: 'good' };
   };
@@ -101,7 +104,7 @@ export function createPhotoSurveyRule(mission, ctx) {
     const p = points[Math.min(rule.current, points.length - 1)];
     const e = errors(state, p);
     text(g, 'SURVEY BOX', rect.x + 10, rect.y + 17, 11, '#b58cff');
-    text(g, `HDG ${Math.round(p.heading)} \u00b7 ${Math.round(toFeet(p.altitude))} FT`, rect.x + 10, rect.y + 33, 12.5, THEME.text);
+    text(g, `TRACK ${Math.round(p.heading)} \u00b7 ${Math.round(toFeet(p.altitude))} FT`, rect.x + 10, rect.y + 33, 12.5, THEME.text);
     const bx = rect.x + 200;
     const bw = 120;
     const by = rect.y + 5;

@@ -27,7 +27,7 @@ export const mesaSurvey = {
   region: 'canyon',
   type: 'photoSurvey',
   airframe: 'dunlin',
-  brief: 'The land office wants five frames of Rimrock Mesa on one line. Hold the heading within 8 degrees, the height within 80 ft and the wings level as each frame passes. The camera crates are loose.',
+  brief: 'The land office wants five frames of Rimrock Mesa on one line. Hold the heading within 10 degrees, the height within 80 ft and the wings level as each frame passes. The camera crates are loose.',
   objective: 'Five sharp frames on one survey line',
   wind: { from: 250, knots: 8, gust: 3 },
   fuelFraction: 0.7,
@@ -39,10 +39,10 @@ export const mesaSurvey = {
     return airStart(null, LINE_A[0] - (dx / len) * 1400, LINE_A[1] - (dz / len) * 1400, surveyAltitude(world), lineHeading(), 100, { throttle: 0.7 });
   },
   params: {
-    headingTolerance: 8,
+    headingTolerance: 10,
     altitudeTolerance: 25,
     bankTolerance: 10,
-    radius: 80,
+    radius: 100,
     waypoints(world) {
       const altitude = surveyAltitude(world);
       const heading = lineHeading();

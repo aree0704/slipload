@@ -1,4 +1,4 @@
-# SLIPLOAD: freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner - 3 sorties in 3 types, 2 stages, 4 airframes, 6 refits, 26 feats
+# SLIPLOAD: freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner - 16 sorties in 9 types, 2 stages, 4 airframes, 6 refits, 26 feats
 
 **Loose freight slides when you bank or pitch hard: the centre of gravity moves, and the aircraft pulls, trims and stalls differently.**
 

@@ -5,7 +5,7 @@ import { AIRFRAMES } from '../aircraft/airframe-hangar.js';
 
 export const GAME_NAME = 'SLIPLOAD';
 export const COMPANY = 'PELICAN POST AIR FREIGHT';
-export const TAGLINE = 'UNSECURED FREIGHT SLIDES WHEN YOU BANK OR PITCH HARD: THE CG MOVES, SHE PULLS AND STALLS SOONER';
+export const TAGLINE = 'LOOSE FREIGHT SLIDES IN HARD TURNS: THE CG MOVES, SHE PULLS AND STALLS SOONER';
 export const HOOK = 'freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner';
 
 // Counts of what the game holds; the stages, refits and feats are filled in by their modules.

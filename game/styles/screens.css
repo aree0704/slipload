@@ -38,7 +38,7 @@
 .title-rules div { margin: 4px 0; }
 
 /* ---- board ---- */
-.board { background: linear-gradient(180deg, rgba(6, 16, 31, 0.25), rgba(6, 16, 31, 0.6)); }
+.board { background: linear-gradient(180deg, rgba(6, 16, 31, 0.05), rgba(6, 16, 31, 0.3)); }
 .board-top { height: 24px; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: rgba(6, 16, 31, 0.9); border-bottom: 2px solid #ffc53d; }
 .board-name { color: #ffc53d; font-size: 17px; letter-spacing: 0.06em; }
 .board-tagline { font-size: 13px; }
@@ -64,27 +64,27 @@
 .feat-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; }
 .feat { height: 13px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); }
 .feat.earned { background: #ffd84a; }
-.feat-list { margin-top: 6px; }
+.feat-list { margin-top: 4px; }
 .feat-row { font-size: 11px; display: flex; gap: 6px; color: #a9c3dc; margin: 2px 0; white-space: nowrap; overflow: hidden; }
 .feat-row b { color: #f2f8ff; min-width: 92px; }
 .feat-row.earned b { color: #ffd84a; }
 .feat-row span { font-weight: normal; overflow: hidden; text-overflow: ellipsis; }
 
 .stage { padding: 0; overflow: hidden; }
-.stage-band { display: flex; align-items: baseline; gap: 10px; padding: 5px 10px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.stage-band { display: flex; align-items: baseline; gap: 10px; padding: 3px 10px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); white-space: nowrap; overflow: hidden; }
 .stage-name { font-size: 17px; letter-spacing: 0.05em; }
-.stage-sub { font-size: 12px; flex: 1; }
+.stage-sub { font-size: 11px; flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .stage-count { font-size: 12px; }
-.stage-sorties { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; padding: 6px; }
-.sortie { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; padding: 5px 7px; cursor: pointer; }
+.stage-sorties { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; }
+.sortie { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; padding: 3px 5px; cursor: pointer; min-width: 0; }
 .sortie.selected { border-color: #ffc53d; background: rgba(255, 197, 61, 0.13); }
 .sortie.locked { opacity: 0.45; cursor: default; }
 .sortie-head { display: flex; align-items: center; gap: 5px; }
-.sortie-number { font-size: 18px; color: #ffc53d; }
-.sortie-type { font-size: 11px; flex: 1; }
-.sortie-name { font-size: 14px; margin-top: 2px; }
-.sortie-objective { font-size: 11px; font-weight: normal; color: #a9c3dc; min-height: 28px; }
-.sortie-foot { display: flex; justify-content: space-between; font-size: 11px; color: #58e1ff; margin-top: 2px; }
+.sortie-number { font-size: 16px; color: #ffc53d; }
+.sortie-type { font-size: 9.5px; flex: 1; white-space: nowrap; overflow: hidden; }
+.sortie-name { font-size: 12px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sortie-objective { font-size: 10px; font-weight: normal; color: #a9c3dc; height: 25px; overflow: hidden; line-height: 12.5px; }
+.sortie-foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #58e1ff; margin-top: 1px; white-space: nowrap; gap: 4px; }
 .sortie-best { color: #ffd84a; }
 .brief { flex: 1; }
 .brief-title { font-size: 16px; color: #ffc53d; }
@@ -131,3 +131,13 @@
 .debrief-line { font-size: 12px; margin: 2px 0; }
 .debrief-line.rank { color: #4ef08a; margin-top: 8px; }
 .debrief-actions { display: flex; gap: 10px; margin-top: 12px; }
+.brief-actions { display: flex; align-items: center; gap: 12px; }
+.brief-hint { font-size: 10.5px; color: #a9c3dc; }
+.type-legend { display: grid; grid-template-columns: 1fr; gap: 1px; }
+.type-row { display: flex; align-items: center; gap: 5px; font-size: 10px; white-space: nowrap; overflow: hidden; }
+.type-row b { font-size: 10.5px; }
+.type-row { flex-wrap: wrap; white-space: normal; }
+.type-row span { flex-basis: 100%; font-size: 9.5px; white-space: nowrap; padding-left: 23px; margin-top: -2px; }
+.type-row span { font-weight: normal; color: #d6e6f5; overflow: hidden; text-overflow: ellipsis; }
+.brief-loadout { font-size: 13px; color: #ffc53d; margin: 6px 0 2px; }
+.board-pilot .panel-title { margin: 6px 0 4px; }

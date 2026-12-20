@@ -85,10 +85,9 @@ export function createCareer(options) {
       return this.rank().index >= (spec.unlockRank || 0);
     },
     isUnlocked(mission) {
+      // The board keeps four sorties open beyond those already medalled.
       const index = MISSIONS.indexOf(mission);
-      if (index <= 0) return true;
-      const previous = MISSIONS[index - 1];
-      return !!data.best[previous.id] || this.medalOf(previous.id) !== 'none' || data.flown >= index;
+      return index < this.medalledCount() + 4 || !!data.best[mission.id];
     },
     // Adds a finished sortie; returns { medal, improved, pointsEarned, feats, rank }.
     record(result, decisions, mission) {

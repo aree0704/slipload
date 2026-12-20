@@ -24,10 +24,10 @@ export const reefSurvey = {
     return airStart(null, coastShoreX(2600) + OFFSHORE, 2600, ALTITUDE, 350, 100, { throttle: 0.68 });
   },
   params: {
-    headingTolerance: 8,
+    headingTolerance: 10,
     altitudeTolerance: 25,
     bankTolerance: 10,
-    radius: 80,
+    radius: 100,
     waypoints() {
       return FRAME_ZS.map((z) => ({ x: coastShoreX(z) + OFFSHORE, z, altitude: ALTITUDE, heading: 350 }));
     },

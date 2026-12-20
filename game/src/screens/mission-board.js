@@ -11,6 +11,7 @@ import { REGIONS } from '../regions/region-list.js';
 import { MISSION_TYPE_INFO } from '../mission-types/mission-type-registry.js';
 import { MEDAL_COLORS } from '../mission-types/medals.js';
 import { GAME_NAME, TAGLINE } from '../app/game-title.js';
+import { airframeById } from '../aircraft/airframe-hangar.js';
 
 function sortieCard(mission, career, selected, onSelect) {
   const info = MISSION_TYPE_INFO[mission.type];
@@ -21,13 +22,13 @@ function sortieCard(mission, career, selected, onSelect) {
     el('div.sortie-head', {}, [
       el('span.sortie-number', { text: String(mission.number).padStart(2, '0') }),
       iconCanvas(info.icon, 22, info.color),
-      el('span.sortie-type', { text: info.label, style: { color: info.color } }),
+      el('span.sortie-type', { text: info.short || info.label, style: { color: info.color } }),
       medalCanvas(medal, MEDAL_COLORS[medal], 24),
     ]),
     el('div.sortie-name', { text: mission.name }),
     el('div.sortie-objective', { text: mission.objective }),
     el('div.sortie-foot', {}, [
-      el('span', { text: mission.cargo ? `${mission.cargo.crates} CRATES ${mission.cargo.mass} KG` : 'NO FREIGHT' }),
+      el('span', { text: mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} CRATES ${mission.cargo.mass} KG` : mission.type === 'waterBombing' ? 'WATER TANK' : 'NO FREIGHT' }),
       el('span.sortie-best', { text: best ? `BEST ${best.score}` : open ? `GOLD ${mission.medals.gold}` : 'LOCKED' }),
     ]),
   ]);
@@ -48,14 +49,36 @@ function stageBand(region, career, selectedId, onSelect) {
   ]);
 }
 
+// Every mission type with its icon and one-line rule, so the board explains how each one plays.
+function typeLegend() {
+  const used = new Set(MISSIONS.map((m) => m.type));
+  return el('div.type-legend', {}, Object.entries(MISSION_TYPE_INFO).filter(([id]) => used.has(id)).map(([id, info]) =>
+    el('div.type-row', {}, [iconCanvas(info.icon, 18, info.color), el('b', { text: info.label, style: { color: info.color } }), el('span', { text: info.rule })]),
+  ));
+}
+
+function withLegend(column) {
+  column.appendChild(el('div.panel-title', { text: 'MISSION TYPES' }));
+  column.appendChild(typeLegend());
+  return column;
+}
+
+function loadoutLine(mission) {
+  const spec = airframeById(mission.airframe);
+  const freight = mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} LOOSE CRATES ${mission.cargo.mass} KG` : 'WATER TANK';
+  const wind = mission.wind ? `WIND ${String(mission.wind.from).padStart(3, '0')}\u00b0 ${mission.wind.knots} KT` : 'CALM';
+  return `${spec.name} \u00b7 ${freight} \u00b7 ${wind} \u00b7 FUEL ${Math.round((mission.fuelFraction || 1) * 100)}%`;
+}
+
 function briefPanel(mission, onFly) {
   const info = MISSION_TYPE_INFO[mission.type];
   return el('div.brief', {}, [
     el('div.brief-title', { text: `SORTIE ${String(mission.number).padStart(2, '0')}  ${mission.name}` }),
     el('div.brief-rule', { text: `${info.label}: ${info.rule}` }),
     el('div.brief-text', { text: mission.brief }),
+    el('div.brief-loadout', { text: loadoutLine(mission) }),
     el('div.brief-medals', { text: `BRONZE ${mission.medals.bronze}   SILVER ${mission.medals.silver}   GOLD ${mission.medals.gold}` }),
-    el('button.fly', { text: 'FLY  [ENTER]', onclick: () => onFly(mission) }),
+    el('div.brief-actions', {}, [el('button.fly', { text: 'FLY  [ENTER]', onclick: () => onFly(mission) }), el('span.brief-hint', { text: 'CLICK A SORTIE TO READ IT \u00b7 CLICK AN AIRFRAME TO FLY IT INSTEAD' })]),
   ]);
 }
 
@@ -70,7 +93,7 @@ export function buildMissionBoard(options) {
     ]),
     el('div.board-counts', { text: options.countStrip }),
     el('div.board-body', {}, [
-      buildPilotColumn(career, options.counts),
+      withLegend(buildPilotColumn(career, options.counts)),
       el('div.board-stages', {}, [
         ...REGIONS.map((r) => stageBand(r, career, selected.id, options.onSelect)),
         briefPanel(selected, options.onFly),

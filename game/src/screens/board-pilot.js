@@ -51,6 +51,6 @@ export function buildPilotColumn(career, counts) {
     ]),
     el('div.panel-title', { text: `FEATS ${earned.length} / ${FEATS.length}` }),
     el('div.feat-grid', {}, featCells),
-    el('div.feat-list', {}, FEATS.slice(0, 6).map((f) => el(`div.feat-row${career.data.feats[f.id] ? '.earned' : ''}`, {}, [el('b', { text: f.name }), el('span', { text: f.text })]))),
+    el('div.feat-list', {}, FEATS.slice(0, 3).map((f) => el(`div.feat-row${career.data.feats[f.id] ? '.earned' : ''}`, {}, [el('b', { text: f.name }), el('span', { text: f.text })]))),
   ]);
 }

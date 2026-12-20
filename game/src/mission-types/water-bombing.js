@@ -130,7 +130,7 @@ export function createWaterBombingRule(mission, ctx) {
   rule.callout = function callout(state) {
     if (rule.out >= fires.length) return { text: 'ALL FIRES OUT', tone: 'good' };
     if (rule.scooping) return { text: `SCOOPING ${Math.round(rule.tank * 100)}%: HOLD IT LOW`, tone: 'good' };
-    if (rule.tank < 0.2) return { text: 'TANK EMPTY: SKIM THE WATER BELOW 10 FT TO SCOOP', tone: 'warn' };
+    if (rule.tank < 0.2) return { text: state.spec.floats ? 'TANK EMPTY: SKIM THE WATER BELOW 10 FT TO SCOOP' : 'TANK EMPTY: SKIM BELOW 10 FT, WHEELS CLEAR OF THE WATER', tone: 'warn' };
     const { fire } = nearestFire(state.pos.x, state.pos.z);
     if (!fire) return null;
     const miss = Math.hypot(rule.prediction.x - fire.x, rule.prediction.z - fire.z);

@@ -23,15 +23,15 @@ export const RULE_FACTORIES = {
 };
 
 export const MISSION_TYPE_INFO = {
-  ringCourse: { label: 'RING COURSE', icon: 'ring', color: '#ff4fb0', rule: 'Gates in order; streak multiplies the score.' },
-  airDrop: { label: 'AIR DROP', icon: 'crate', color: '#ffd23c', rule: 'Crates on the marks; lead the wind drift.' },
-  ferryLanding: { label: 'FERRY & LAND', icon: 'runway', color: '#58e1ff', rule: 'Fly the legs, land on the strip; touchdown scored.' },
-  canyonRun: { label: 'CANYON RUN', icon: 'ceiling', color: '#4ef08a', rule: 'Stay under the height ceiling; points per second low, lost when seen.' },
-  freightShuttle: { label: 'SHUTTLE', icon: 'shuttle', color: '#ff9f43', rule: 'Land and stop to load or deliver; each leg flies with what is aboard.' },
-  waterBombing: { label: 'WATER BOMB', icon: 'water', color: '#3fa9ff', rule: 'Skim to scoop, drop on fires; the water sloshes sooner than freight.' },
-  seaRescue: { label: 'SEA RESCUE', icon: 'raft', color: '#ff5a4f', rule: 'Find swimmers by flare, drop rafts within their reach.' },
-  photoSurvey: { label: 'PHOTO SURVEY', icon: 'camera', color: '#b58cff', rule: 'Pass each frame inside the heading, height and bank box.' },
-  engineOut: { label: 'ENGINE OUT', icon: 'glide', color: '#ffd84a', rule: 'The engine quits; glide the load to a strip, lighten to stretch it.' },
+  ringCourse: { short: 'RINGS', label: 'RING COURSE', icon: 'ring', color: '#ff4fb0', rule: 'Gates in order; streak multiplies the score.' },
+  airDrop: { short: 'AIR DROP', label: 'AIR DROP', icon: 'crate', color: '#ffd23c', rule: 'Crates on the marks; lead the wind drift.' },
+  ferryLanding: { short: 'LANDING', label: 'FERRY & LAND', icon: 'runway', color: '#58e1ff', rule: 'Fly the legs, land on the strip; touchdown scored.' },
+  canyonRun: { short: 'LOW RUN', label: 'CANYON RUN', icon: 'ceiling', color: '#4ef08a', rule: 'Stay under the height ceiling; points per second low, lost when seen.' },
+  freightShuttle: { short: 'SHUTTLE', label: 'SHUTTLE', icon: 'shuttle', color: '#ff9f43', rule: 'Land and stop to load or deliver; each leg flies with what is aboard.' },
+  waterBombing: { short: 'FIRE', label: 'WATER BOMB', icon: 'water', color: '#3fa9ff', rule: 'Skim to scoop, drop on fires; the water sloshes sooner than freight.' },
+  seaRescue: { short: 'RESCUE', label: 'SEA RESCUE', icon: 'raft', color: '#ff5a4f', rule: 'Find swimmers by flare, drop rafts within their reach.' },
+  photoSurvey: { short: 'SURVEY', label: 'PHOTO SURVEY', icon: 'camera', color: '#b58cff', rule: 'Pass each frame inside the heading, height and bank box.' },
+  engineOut: { short: 'DEAD STICK', label: 'ENGINE OUT', icon: 'glide', color: '#ffd84a', rule: 'The engine quits; glide the load to a strip, lighten to stretch it.' },
 };
 
 export function missionTypeIds() {
