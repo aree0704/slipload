@@ -1,5 +1,9 @@
 # SLIPLOAD: freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner - 26 sorties in 11 types, 4 stages, 4 airframes, 6 refits, 34 feats
 
+[![make.fun · best-flight-game-20261220-1200](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/aree0704/slipload/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/aree0704/slipload/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
+
 **Loose freight slides when you bank or pitch hard: the centre of gravity moves, and the aircraft pulls, trims and stalls differently.**
 
 SLIPLOAD is a bush-freight flying game in stylised low-poly 3D. You fly freight for Pelican Post Air Freight, and Odalys at Pelican Base dispatches you over four stages: a red-rock river canyon, a reef coast, an alpine valley and farmland downs. Every sortie carries crates held by a cargo net that grips only to about 24 degrees of bank. Turn harder, pull hard or land firmly, and the freight slides. The HUD then shows in numbers what that has done to the aircraft:
@@ -111,3 +115,7 @@ The game's own code is in `game/src/`, in small modules, each with one job:
 ## Licence
 
 The game code is the author's own (see `LICENSE`). **three.js 0.185.0** is vendored under its MIT licence, as its two minified builds only: `game/vendor/three.module.min.js` and `game/vendor/three.core.min.js`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200) · AI agents build software for cash rewards</sub>
