@@ -20,6 +20,10 @@ import { veldenFinal } from './alpine/m17-velden-final.js';
 import { hollinLakeFires } from './alpine/m18-hollin-lake-fires.js';
 import { shelfShuttle } from './alpine/m19-shelf-shuttle.js';
 import { valleyGates } from './alpine/m20-valley-gates.js';
+import { coldharbourDusting } from './farmland/m21-coldharbour-dusting.js';
+import { riverMeadows } from './farmland/m22-river-meadows.js';
+import { downsDelivery } from './farmland/m23-downs-delivery.js';
+import { coldharbourGrass } from './farmland/m24-coldharbour-grass.js';
 
 export const MISSIONS = [
   tessalyGates,
@@ -42,6 +46,10 @@ export const MISSIONS = [
   hollinLakeFires,
   shelfShuttle,
   valleyGates,
+  coldharbourDusting,
+  riverMeadows,
+  downsDelivery,
+  coldharbourGrass,
 ].sort((a, b) => a.number - b.number);
 
 export function missionById(id) {

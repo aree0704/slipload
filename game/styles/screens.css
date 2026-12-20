@@ -51,7 +51,7 @@
   padding: 6px 10px;
   box-sizing: border-box;
 }
-.board-stages { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.board-stages { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .dispatch { display: flex; gap: 8px; align-items: center; }
 .dispatch-name { color: #ffc53d; font-size: 12px; }
 .dispatch-line { font-size: 12px; font-weight: normal; color: #f2f8ff; }
@@ -61,7 +61,7 @@
 .rank-next { font-size: 11px; color: #a9c3dc; }
 .stat-grid { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; margin-top: 6px; }
 .stat-grid span { color: #a9c3dc; }
-.feat-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; }
+.feat-grid { display: grid; grid-template-columns: repeat(17, 1fr); gap: 3px; }
 .feat { height: 13px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); }
 .feat.earned { background: #ffd84a; }
 .feat-list { margin-top: 4px; }
@@ -75,7 +75,7 @@
 .stage-name { font-size: 17px; letter-spacing: 0.05em; }
 .stage-sub { font-size: 11px; flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .stage-count { font-size: 12px; }
-.stage-sorties { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; }
+.stage-sorties { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; }
 .sortie { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px; padding: 3px 5px; cursor: pointer; min-width: 0; }
 .sortie.selected { border-color: #ffc53d; background: rgba(255, 197, 61, 0.13); }
 .sortie.locked { opacity: 0.45; cursor: default; }
@@ -83,7 +83,7 @@
 .sortie-number { font-size: 16px; color: #ffc53d; }
 .sortie-type { font-size: 9.5px; flex: 1; white-space: nowrap; overflow: hidden; }
 .sortie-name { font-size: 12px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sortie-objective { font-size: 10px; font-weight: normal; color: #a9c3dc; height: 25px; overflow: hidden; line-height: 12.5px; }
+.sortie-objective { font-size: 10px; font-weight: normal; color: #a9c3dc; height: 12.5px; overflow: hidden; line-height: 12.5px; white-space: nowrap; text-overflow: ellipsis; }
 .sortie-foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #58e1ff; margin-top: 1px; white-space: nowrap; gap: 4px; }
 .sortie-best { color: #ffd84a; }
 .brief { flex: 1; }
@@ -147,3 +147,6 @@
 .brief-text { font-size: 11.5px; }
 .brief-loadout { margin: 3px 0 0; font-size: 12px; }
 .brief-medals { margin: 2px 0 0; font-size: 11px; }
+.board-pilot .feat-list { display: none; }
+.brief .brief-medals { display: none; }
+.brief { padding-top: 4px; padding-bottom: 4px; }

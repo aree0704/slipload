@@ -9,6 +9,7 @@ import { createWaterBombingRule } from './water-bombing.js';
 import { createSeaRescueRule } from './sea-rescue.js';
 import { createPhotoSurveyRule } from './photo-survey.js';
 import { createEngineOutGlideRule } from './engine-out-glide.js';
+import { createCropDustingRule } from './crop-dusting.js';
 
 export const RULE_FACTORIES = {
   ringCourse: createRingCourseRule,
@@ -20,6 +21,7 @@ export const RULE_FACTORIES = {
   seaRescue: createSeaRescueRule,
   photoSurvey: createPhotoSurveyRule,
   engineOut: createEngineOutGlideRule,
+  cropDusting: createCropDustingRule,
 };
 
 export const MISSION_TYPE_INFO = {
@@ -32,6 +34,7 @@ export const MISSION_TYPE_INFO = {
   seaRescue: { short: 'RESCUE', label: 'SEA RESCUE', icon: 'raft', color: '#ff5a4f', rule: 'Find swimmers by flare, drop rafts within their reach.' },
   photoSurvey: { short: 'SURVEY', label: 'PHOTO SURVEY', icon: 'camera', color: '#b58cff', rule: 'Pass each frame inside the heading, height and bank box.' },
   engineOut: { short: 'DEAD STICK', label: 'ENGINE OUT', icon: 'glide', color: '#ffd84a', rule: 'The engine quits; glide the load to a strip, lighten to stretch it.' },
+  cropDusting: { short: 'DUSTING', label: 'CROP DUSTING', icon: 'spray', color: '#9be15d', rule: 'Boom on over the lanes at 6-26 ft; the hopper sloshes and empties as you spray.' },
 };
 
 export function missionTypeIds() {

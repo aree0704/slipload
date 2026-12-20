@@ -107,6 +107,18 @@ Object.assign(ICON_DRAWERS, {
     g.arc(s / 2, s * 0.55, s * 0.16, 0, Math.PI * 2);
     g.fill();
   },
+  spray(g, s, color) {
+    g.fillStyle = '#ffffff';
+    g.fillRect(s * 0.15, s * 0.22, s * 0.7, s * 0.08);
+    g.fillStyle = color;
+    for (let i = 0; i < 5; i++) {
+      g.beginPath();
+      g.moveTo(s * (0.18 + i * 0.16), s * 0.32);
+      g.lineTo(s * (0.1 + i * 0.16), s * 0.9);
+      g.lineTo(s * (0.26 + i * 0.16), s * 0.9);
+      g.fill();
+    }
+  },
   glide(g, s, color) {
     g.strokeStyle = color;
     g.lineWidth = s * 0.08;

@@ -28,7 +28,7 @@ function sortieCard(mission, career, selected, onSelect) {
     el('div.sortie-name', { text: mission.name }),
     el('div.sortie-objective', { text: mission.objective }),
     el('div.sortie-foot', {}, [
-      el('span', { text: mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} CRATES ${mission.cargo.mass} KG` : mission.type === 'waterBombing' ? 'WATER TANK' : 'NO FREIGHT' }),
+      el('span', { text: mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} CRATES ${mission.cargo.mass} KG` : mission.type === 'waterBombing' ? 'WATER TANK' : mission.type === 'cropDusting' ? 'CHEM HOPPER' : 'NO FREIGHT' }),
       el('span.sortie-best', { text: best ? `BEST ${best.score}` : open ? `GOLD ${mission.medals.gold}` : 'LOCKED' }),
     ]),
   ]);
@@ -65,7 +65,7 @@ function withLegend(column) {
 
 function loadoutLine(mission) {
   const spec = airframeById(mission.airframe);
-  const freight = mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} LOOSE CRATES ${mission.cargo.mass} KG` : 'WATER TANK';
+  const freight = mission.cargo && mission.cargo.crates ? `${mission.cargo.crates} LOOSE CRATES ${mission.cargo.mass} KG` : mission.type === 'cropDusting' ? 'CHEM HOPPER' : 'WATER TANK';
   const wind = mission.wind ? `WIND ${String(mission.wind.from).padStart(3, '0')}\u00b0 ${mission.wind.knots} KT` : 'CALM';
   return `${spec.name} \u00b7 ${freight} \u00b7 ${wind} \u00b7 FUEL ${Math.round((mission.fuelFraction || 1) * 100)}%`;
 }
