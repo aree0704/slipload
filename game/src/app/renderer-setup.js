@@ -3,6 +3,13 @@
 import * as THREE from '../../vendor/three.module.min.js';
 
 export const MAX_PIXEL_RATIO = 1.5;
+// Past this many CSS pixels wide the window already has plenty of real pixels: render 1:1.
+export const WIDE_WINDOW = 1600;
+
+export function pixelRatioFor(cssWidth) {
+  const device = window.devicePixelRatio || 1;
+  return cssWidth > WIDE_WINDOW ? 1 : Math.min(device, MAX_PIXEL_RATIO);
+}
 
 export function createRenderer(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -24,6 +31,7 @@ export function createFlightCamera() {
 export function fitRenderer(renderer, camera) {
   const width = window.innerWidth;
   const height = window.innerHeight;
+  renderer.setPixelRatio(pixelRatioFor(width));
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();

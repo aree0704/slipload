@@ -1,7 +1,7 @@
 // Draws the whole flight HUD on the 2D canvas over the 3D view: sizes the canvas, scales the
 // 1280 x 720 design grid to it and calls each element in order.
 
-import { LAYOUT, HUD_WIDTH, HUD_HEIGHT } from './hud-layout.js';
+import { LAYOUT, GRID, fitLayout } from './hud-layout.js';
 import { drawTopBar } from './top-bar.js';
 import { drawMissionPanel } from './mission-panel.js';
 import { drawDecisionCard } from './decision-card.js';
@@ -20,6 +20,8 @@ import { drawControlsStrip } from './controls-strip.js';
 import { drawInstrumentPanel } from '../instruments/instrument-panel.js';
 import { bearingTo } from '../mission-types/rule-base.js';
 
+export const MAX_BACKING_WIDTH = 1920;
+
 export function createHudRenderer(canvas) {
   const g = canvas.getContext('2d');
   let scale = 1;
@@ -27,10 +29,12 @@ export function createHudRenderer(canvas) {
     canvas,
     context: g,
     resize(width, height, pixelRatio) {
-      const ratio = pixelRatio || 1;
+      // The backing store follows the device ratio but never passes MAX_BACKING_WIDTH pixels:
+      // the browser stretches it to the window, and text stays readable.
+      const ratio = Math.min(pixelRatio || 1, MAX_BACKING_WIDTH / width);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
-      scale = canvas.width / HUD_WIDTH;
+      scale = fitLayout(canvas.width, canvas.height).scale;
     },
     clear() {
       g.setTransform(1, 0, 0, 1, 0, 0);
@@ -40,18 +44,18 @@ export function createHudRenderer(canvas) {
     draw(view) {
       this.clear();
       g.setTransform(scale, 0, 0, scale, 0, 0);
-      // The design grid is fitted to the width; anchor the bottom elements to the real bottom.
-      const gridHeight = canvas.height / scale;
-      const shift = gridHeight - HUD_HEIGHT;
+      // The layout is already anchored to this canvas (fitLayout on resize).
+      const gridWidth = GRID.width;
+      const gridHeight = GRID.height;
       const { state, rule } = view;
       const target = rule.divertStrip ? { x: rule.divertStrip.x, y: rule.divertStrip.elevation, z: rule.divertStrip.z, name: rule.divertStrip.name } : rule.target(state);
       const targetBearing = target ? bearingTo(state, target.x, target.z) : null;
       const cockpit = view.cockpit;
 
-      view.popups.project(view.camera, HUD_WIDTH, gridHeight);
-      drawRunwayLabels(g, view.camera, HUD_WIDTH, gridHeight, view.world.strips, state);
-      drawRingLabel(g, view.camera, HUD_WIDTH, gridHeight, rule.target(state), state, view.mission.params ? view.mission.params.speedBand : null);
-      drawTouchdownMarker(g, view.camera, HUD_WIDTH, gridHeight, view.prediction);
+      view.popups.project(view.camera, gridWidth, gridHeight);
+      drawRunwayLabels(g, view.camera, gridWidth, gridHeight, view.world.strips, state);
+      drawRingLabel(g, view.camera, gridWidth, gridHeight, rule.target(state), state, view.mission.params ? view.mission.params.speedBand : null);
+      drawTouchdownMarker(g, view.camera, gridWidth, gridHeight, view.prediction);
       drawScorePopups(g, view.popups);
 
       drawTopBar(g, LAYOUT.topBar, view.countStrip);
@@ -65,11 +69,8 @@ export function createHudRenderer(canvas) {
       drawConditionsPanel(g, LAYOUT.conditions, view);
       drawAirframePanel(g, LAYOUT.airframe, state);
 
-      g.save();
-      g.translate(0, shift);
       if (cockpit) {
-        const rect = { x: 8, y: 448, w: 1264, h: 254 };
-        drawInstrumentPanel(g, rect, { state, targetBearing, elevationOffset: view.elevationOffset, decisionActive: !!view.decisions.active, time: view.time }, true);
+        drawInstrumentPanel(g, LAYOUT.cockpitPanel, { state, targetBearing, elevationOffset: view.elevationOffset, decisionActive: !!view.decisions.active, time: view.time }, true);
       } else {
         drawLoadPanel(g, LAYOUT.load, state, view.time);
         drawSystemsPanel(g, LAYOUT.systems, state, view.refitNames);
@@ -79,12 +80,11 @@ export function createHudRenderer(canvas) {
         drawInstrumentPanel(g, LAYOUT.gauges, { state, targetBearing, elevationOffset: view.elevationOffset, decisionActive: !!view.decisions.active, time: view.time }, false);
       }
       drawControlsStrip(g, LAYOUT.controls);
-      g.restore();
       if (cockpit) {
         // In the cockpit the tapes move up beside the windshield; the load diagram sits left.
-        drawSpeedTape(g, { x: 316, y: 176, w: 74, h: 250 }, state);
-        drawAltitudeTape(g, { x: 890, y: 176, w: 74, h: 250 }, state, view.elevationOffset);
-        if (!view.decisions.active) drawLoadPanel(g, { x: 8, y: 228, w: 296, h: 170 }, state, view.time);
+        drawSpeedTape(g, LAYOUT.cockpitSpeedTape, state);
+        drawAltitudeTape(g, LAYOUT.cockpitAltitudeTape, state, view.elevationOffset);
+        if (!view.decisions.active) drawLoadPanel(g, LAYOUT.cockpitLoad, state, view.time);
       }
     },
   };

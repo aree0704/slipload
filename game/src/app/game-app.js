@@ -16,6 +16,9 @@ import { createKeyboard } from '../input/keyboard.js';
 import { createMouseStick } from '../input/mouse-stick.js';
 import { readControls } from '../input/control-mapper.js';
 
+// The HUD canvas is redrawn at most this many times a second in live play.
+export const HUD_RATE = 20;
+
 export function createGameApp(viewCanvas, hudCanvas) {
   const renderer = createRenderer(viewCanvas);
   const camera = createFlightCamera();
@@ -30,6 +33,7 @@ export function createGameApp(viewCanvas, hudCanvas) {
   let lastTime = 0;
   let accumulator = 0;
   let size = { width: 1280, height: 720 };
+  let hudClock = 1;
 
   const app = {
     renderer,
@@ -41,7 +45,7 @@ export function createGameApp(viewCanvas, hudCanvas) {
     career: null,
     extraCounts: {},
     handlers: {},
-    debug: { calls: 0, triangles: 0, frameMs: 0 },
+    debug: { calls: 0, triangles: 0, frameMs: 0, frames: 0 },
     get session() {
       return session;
     },
@@ -104,8 +108,9 @@ export function createGameApp(viewCanvas, hudCanvas) {
     setPaused(value) {
       paused = value;
     },
-    // One rendered frame of the current sortie (also used by the screenshot mode).
-    renderFrame(dt) {
+    // One rendered frame of the current sortie (also used by the screenshot mode). The HUD canvas
+    // is redrawn only when drawHud is not false: live play asks at most HUD_RATE times a second.
+    renderFrame(dt, drawHud) {
       if (!session) {
         if (world) {
           world.update(dt, performance.now() / 1000, camera);
@@ -117,7 +122,7 @@ export function createGameApp(viewCanvas, hudCanvas) {
       renderer.render(scene, camera);
       this.debug.calls = drawCallCount(renderer);
       this.debug.triangles = triangleCount(renderer);
-      hud.draw(session.view);
+      if (drawHud !== false) hud.draw(session.view);
     },
     tick(now) {
       const dt = Math.min(0.1, (now - lastTime) / 1000);
@@ -151,8 +156,12 @@ export function createGameApp(viewCanvas, hudCanvas) {
         if (keyboard.anyPressed(['Escape', 'KeyP']) && this.handlers.resume) this.handlers.resume();
       }
       const t0 = performance.now();
-      this.renderFrame(dt);
+      hudClock += dt;
+      const drawHud = hudClock >= 1 / HUD_RATE || paused;
+      if (drawHud) hudClock = 0;
+      this.renderFrame(dt, drawHud);
       this.debug.frameMs = performance.now() - t0;
+      this.debug.frames += 1;
       if (this.handlers.frame) this.handlers.frame(dt);
     },
     start() {

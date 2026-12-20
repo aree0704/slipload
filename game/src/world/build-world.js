@@ -81,6 +81,7 @@ export function buildWorld(region) {
       water.update(time);
       clouds.update(dt, 2, 1);
       sky.follow(camera);
+      scatter.updateDetail(camera);
     },
     dispose() {
       group.traverse((node) => {

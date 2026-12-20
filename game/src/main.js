@@ -7,6 +7,7 @@ import { MISSIONS } from './missions/mission-list.js';
 import { createGameApp } from './app/game-app.js';
 import { shotRequest, runShot } from './shot-mode/shot-director.js';
 import { createScreenFlow } from './screens/screen-flow.js';
+import { fpsRequested, createFpsReadout } from './app/fps-readout.js';
 
 const viewCanvas = document.getElementById('view');
 const hudCanvas = document.getElementById('hud');
@@ -20,6 +21,7 @@ window.__slipload.flow = flow;
 if (shot) {
   runShot(app, shot, flow);
 } else {
+  if (fpsRequested(window.location.search)) createFpsReadout(app, document.body);
   flow.title();
   app.start();
 }
