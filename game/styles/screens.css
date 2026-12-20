@@ -1,0 +1,7 @@
+/* Screens: title, mission board, pause and debrief. Filled in with the screens themselves. */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.screen.is-open { display: block; }
