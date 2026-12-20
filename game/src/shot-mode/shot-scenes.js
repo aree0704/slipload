@@ -6,6 +6,7 @@ import { coastDropScene } from './scene-coast-drop.js';
 import { cockpitFinalScene } from './scene-cockpit-final.js';
 import { boardScene } from './scene-board.js';
 import { farmDustingScene } from './scene-farm-dusting.js';
+import { debriefScene } from './scene-debrief.js';
 
 export const SHOT_SCENES = {
   cover: coverScene,
@@ -13,6 +14,7 @@ export const SHOT_SCENES = {
   cockpit: cockpitFinalScene,
   board: boardScene,
   farm: farmDustingScene,
+  debrief: debriefScene,
 };
 
 export function shotSceneNames() {
