@@ -11,8 +11,10 @@ export function createRuleBase(mission, typeLabel) {
     ledger: [],
     events: {},
     // Adds points under a label; the debrief lists the ledger line by line.
+    multiplier: 1,
     addScore(points, label) {
-      const p = Math.round(points);
+      // Objective points are multiplied while a press-on decision is paying; penalties are not.
+      const p = Math.round(points > 0 ? points * this.multiplier : points);
       this.score += p;
       const row = this.ledger.find((r) => r.label === label);
       if (row) {

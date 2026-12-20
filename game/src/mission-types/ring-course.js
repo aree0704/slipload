@@ -11,6 +11,7 @@ const CROSS = new THREE.Vector3();
 export const MAX_STREAK_MULTIPLIER = 5;
 const BASE_POINTS = 40;
 const CENTRE_POINTS = 30;
+const SPEED_BAND_POINTS = 10;
 
 // Gives each gate the heading of the course through it.
 export function orientGates(gates, startX, startZ) {
@@ -58,11 +59,15 @@ export function createRingCourseRule(mission, ctx) {
       rule.passedFlags[rule.current] = true;
       if (rule.streak > rule.bestStreak) rule.bestStreak = rule.streak;
       const scored = gatePoints(radial, gate.radius, rule.streak);
-      rule.addScore(scored.points, 'Gates');
+      const band = params.speedBand;
+      const kt = ctx2.state.airspeed * 1.943844;
+      const inBand = band && kt >= band[0] && kt <= band[1];
+      const earned = rule.addScore(scored.points + (inBand ? SPEED_BAND_POINTS * scored.multiplier : 0), 'Gates');
       rule.note('gates');
+      if (inBand) rule.note('gatesInBand');
       if (scored.accuracy > 0.8) rule.note('bullseyeGates');
-      rule.lastGate = { points: scored.points, multiplier: scored.multiplier, time: rule.elapsed };
-      ctx2.stage.popups.push(`+${scored.points}`, scored.multiplier > 1 ? `x${scored.multiplier} STREAK` : scored.accuracy > 0.8 ? 'DEAD CENTRE' : '', gate, 'gold');
+      rule.lastGate = { points: earned, multiplier: scored.multiplier, time: rule.elapsed };
+      ctx2.stage.popups.push(`+${earned}`, scored.multiplier > 1 ? `x${scored.multiplier} STREAK` : scored.accuracy > 0.8 ? 'DEAD CENTRE' : '', gate, 'gold');
       ctx2.radio.event(scored.multiplier >= 3 ? 'streak' : scored.accuracy > 0.8 ? 'gateCentre' : 'gate');
     } else {
       rule.streak = 0;

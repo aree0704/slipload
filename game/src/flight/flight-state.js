@@ -2,6 +2,8 @@
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { DEG } from '../core/math-utils.js';
+import { createCargo } from './cargo-shift.js';
+import { createHandling, updateHandling } from './handling-modifiers.js';
 
 const EULER = new THREE.Euler();
 const FWD = new THREE.Vector3();
@@ -23,7 +25,10 @@ export function createFlightState(spec, spawn) {
     brakes: false,
     fuel: spec.fuelCapacity * (spawn.fuelFraction ?? 1),
     engine: { running: true, rpm: 0, failed: false },
-    health: { engine: 1, airframe: 1, gear: 1 },
+    health: Object.assign({ engine: 1, leftWing: 1, rightWing: 1, tail: 1, gear: 1, airframe: 1 }, spawn.health || {}),
+    cargo: createCargo(spawn.cargo || null, spawn.refits || null),
+    handling: createHandling(spec),
+    refits: spawn.refits || {},
     onGround: false,
     onWater: false,
     stalled: false,
@@ -52,6 +57,8 @@ export function createFlightState(spec, spawn) {
   bodyAxes(state, FWD, RIGHT, UP);
   state.vel.copy(FWD).multiplyScalar(speed);
   state.onGround = !!spawn.onGround;
+  state.startHealth = Object.assign({}, state.health);
+  updateHandling(state);
   return state;
 }
 

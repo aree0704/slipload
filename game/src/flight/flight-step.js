@@ -3,13 +3,15 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { GRAVITY } from '../core/units.js';
 import { applyControls } from './control-response.js';
-import { computeAeroForces, stallSpeed } from './aerodynamics.js';
+import { computeAeroForces } from './aerodynamics.js';
 import { computeThrust, updateRpm } from './engine-thrust.js';
 import { burnFuel } from './fuel-system.js';
 import { wearFromFlight } from './damage-model.js';
 import { computeTargetRates, easeRates, rotateAttitude } from './attitude-dynamics.js';
 import { resolveTouchdown, stepGroundRoll, crash } from './ground-contact.js';
 import { bodyAxes, refreshAttitudeReadouts } from './flight-state.js';
+import { stepCargoShift } from './cargo-shift.js';
+import { updateHandling } from './handling-modifiers.js';
 
 const FWD = new THREE.Vector3();
 const RIGHT = new THREE.Vector3();
@@ -38,9 +40,10 @@ function stepAirborne(state, env, dt) {
   state.alpha = alpha;
   state.beta = beta;
   state.airspeed = airspeed;
-  state.stalled = alpha > spec.alphaStall && airspeed > 3;
+  const mass = state.handling.mass;
+  state.stalled = alpha > state.handling.alphaStall && airspeed > 3;
 
-  computeAeroForces(spec, airspeed, alpha, beta, state.flaps, state.gearDown, state.health.airframe, FORCES);
+  computeAeroForces(spec, airspeed, alpha, beta, state.flaps, state.gearDown, state.handling, FORCES);
   const thrust = computeThrust(state, airspeed);
   LIFT_DIR.crossVectors(RIGHT, VDIR).normalize();
   ACCEL.set(0, 0, 0)
@@ -48,9 +51,9 @@ function stepAirborne(state, env, dt) {
     .addScaledVector(VDIR, -FORCES.drag)
     .addScaledVector(RIGHT, FORCES.side)
     .addScaledVector(FWD, thrust)
-    .multiplyScalar(1 / spec.mass);
+    .multiplyScalar(1 / mass);
   ACCEL.y -= GRAVITY;
-  state.gLoad = FORCES.lift / (spec.mass * GRAVITY);
+  state.gLoad = FORCES.lift / (mass * GRAVITY);
   state.vel.addScaledVector(ACCEL, dt);
   state.pos.addScaledVector(state.vel, dt);
 
@@ -67,7 +70,7 @@ function stepAirborne(state, env, dt) {
     refreshAttitudeReadouts(state);
     resolveTouchdown(state, env, surface, surfaceY);
   }
-  if (state.health.airframe <= 0.01 && !state.crashed) crash(state, 'structural');
+  if ((state.health.airframe <= 0.01 || state.health.leftWing <= 0.01 || state.health.rightWing <= 0.01) && !state.crashed) crash(state, 'structural');
 }
 
 // Advances the aircraft by dt seconds under the given controls in the given environment.
@@ -76,7 +79,9 @@ export function stepFlight(state, controls, env, dt) {
   if (!state.crashed) {
     applyControls(state, controls, dt);
     burnFuel(state, dt);
+    stepCargoShift(state, dt);
   }
+  updateHandling(state);
   if (state.onGround) stepGroundRoll(state, env, dt);
   else stepAirborne(state, env, dt);
   updateRpm(state, state.airspeed, dt);
@@ -92,7 +97,7 @@ export function stepFlight(state, controls, env, dt) {
     state.alpha = 0;
     state.stalled = false;
   }
-  state.stallSpeed = stallSpeed(state.spec, state.flaps, state.spec.mass);
+  state.stallSpeed = state.handling.stallSpeed;
   if (!state.onGround && !state.crashed) {
     wearFromFlight(state, dt);
     if (state.gLoad > state.maxG) state.maxG = state.gLoad;

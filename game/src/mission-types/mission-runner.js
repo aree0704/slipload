@@ -3,7 +3,9 @@
 
 import { RULE_FACTORIES, MISSION_TYPE_INFO } from './mission-type-registry.js';
 import { medalFor } from './medals.js';
-import { scoreLanding } from '../flight/landing-score.js';
+import { scoreLanding, isOnStrip } from '../flight/landing-score.js';
+import { pressOnMultiplier } from '../decisions/load-shift-decision.js';
+import { DIVERT_KEEP } from '../decisions/divert-decision.js';
 import { crashHeadline } from '../flight/crash-report.js';
 import { isUndamaged } from '../flight/damage-model.js';
 import { CORE_HALF } from '../terrain/terrain-grid.js';
@@ -31,7 +33,19 @@ export function createMissionRunner(mission, ctx) {
     update(c) {
       const state = c.state;
       if (!rule.finished) {
+        rule.multiplier = pressOnMultiplier(rule, state);
         rule.update(c);
+        // A divert chosen on a decision card ends the sortie on a full stop at that strip.
+        if (rule.divertStrip && state.onGround && state.groundSpeed < 1.5 && !state.crashed && isOnStrip(rule.divertStrip, state.pos.x, state.pos.z, 30)) {
+          rule.score = Math.round(rule.score * DIVERT_KEEP);
+          rule.ledger = [{ label: `Diverted to ${rule.divertStrip.name} (x${DIVERT_KEEP})`, points: rule.score, count: 1 }];
+          rule.finish(true, `DIVERTED TO ${rule.divertStrip.name}`);
+        }
+        if (rule.finished && rule.finished.success && rule.finishBonus) {
+          rule.multiplier = 1;
+          rule.addScore(rule.finishBonus, 'Pressed on and finished');
+          rule.finishBonus = 0;
+        }
         if (state.crashed) {
           rule.finish(false, crashHeadline(state.crashed));
           c.radio.event('crash');

@@ -5,6 +5,7 @@ import { canyonPaint } from './canyon-paint.js';
 import { populateCanyon } from './canyon-scatter.js';
 
 const STRIP_Z = 1500;
+const BAR_Z = -620;
 
 export const canyonRegion = {
   id: 'canyon',
@@ -49,6 +50,18 @@ export const canyonRegion = {
     waveScale: 1.6,
   },
   airstrips: [
+    {
+      id: 'tessaly-bar',
+      name: 'TESSALY BAR',
+      x: canyonRiverX(BAR_Z) + 122,
+      z: BAR_Z,
+      heading: Math.round(canyonRiverHeading(BAR_Z)),
+      length: 540,
+      width: 24,
+      surface: 'asphalt',
+      dressSide: 1,
+      lift: 2,
+    },
     {
       id: 'emberfall',
       name: 'EMBERFALL STRIP',

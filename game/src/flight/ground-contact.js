@@ -10,6 +10,7 @@ import { computeThrust } from './engine-thrust.js';
 import { liftCoefficient, dynamicPressure, stallSpeed } from './aerodynamics.js';
 import { setAttitude } from './flight-state.js';
 import { stripCoordinates } from './landing-score.js';
+import { relashCargo } from './cargo-shift.js';
 
 const NORMAL = new THREE.Vector3();
 const CRASH_SINK = 7.5;
@@ -60,6 +61,10 @@ export function resolveTouchdown(state, env, surface, surfaceY) {
   if (!isWater && surface.kind === 'ground' && state.vel.length() > 30 && !spec.bushTyres) {
     applyDamage(state, 'gear', 0.15);
   }
+  // A wing held low at touchdown scrapes: the low wing takes the damage.
+  if (bankDeg > 14) applyDamage(state, state.bank > 0 ? 'rightWing' : 'leftWing', (bankDeg - 14) * 0.02);
+  // A firm arrival throws unsecured freight forward.
+  if (state.cargo.mass > 0 && sink > 2.2) state.cargo.aft = Math.max(-0.5, state.cargo.aft - (sink - 2.2) * 0.12);
 
   const strip = surface.strip || null;
   let across = 0;
@@ -74,7 +79,7 @@ export function resolveTouchdown(state, env, surface, surfaceY) {
     state.touchdown = {
       sink,
       speed: state.vel.length(),
-      stallSpeed: stallSpeed(spec, state.flaps, spec.mass),
+      stallSpeed: state.handling.stallSpeed || stallSpeed(spec, state.flaps, spec.mass),
       bankDeg,
       surface: surface.kind,
       strip,
@@ -124,14 +129,17 @@ export function stepGroundRoll(state, env, dt) {
   const authority = clamp((speed * speed) / (spec.cornerSpeed * spec.cornerSpeed), 0, 1);
   const pitchTarget = clamp(pitchInput, 0, 1) * 0.19 * authority;
   state.groundPitch = damp(state.groundPitch || 0, pitchTarget, 3, dt);
-  const cl = liftCoefficient(spec, state.groundPitch + 0.03, state.flaps);
+  const cl = liftCoefficient(spec, state.groundPitch + 0.03, state.flaps, state.handling.alphaStall, state.handling.liftFactor);
   const lift = q * spec.wingArea * cl;
-  const weight = spec.mass * GRAVITY;
+  const mass = state.handling.mass;
+  const weight = mass * GRAVITY;
   const drag = q * spec.wingArea * (spec.cd0 + 0.02 * state.flaps + spec.inducedK * cl * cl);
   const thrust = state.crashed ? 0 : computeThrust(state, speed);
   const normalForce = Math.max(0, weight - lift);
-  let accel = (thrust - drag) / spec.mass;
-  const frictionDecel = (friction * normalForce) / spec.mass;
+  const accel = (thrust - drag) / mass;
+  const frictionDecel = (friction * normalForce) / mass;
+  // Standing still on the ground: the load is put back and lashed down.
+  if (speed < 0.6 && !state.crashed && relashCargo(state.cargo)) state.relashEvents = (state.relashEvents || 0) + 1;
   speed += accel * dt;
   speed = Math.max(0, speed - frictionDecel * dt);
 
