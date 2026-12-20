@@ -126,9 +126,18 @@ export function createRingCourseRule(mission, ctx) {
     };
   };
 
+  // One target object, refilled on each call: the HUD asks for it several times a frame.
+  const TARGET = { x: 0, y: 0, z: 0, name: '', radius: 0 };
+  const NAMES = gates.map((g, i) => `GATE ${i + 1}`);
   rule.target = function target() {
-    const gate = gates[Math.min(rule.current, gates.length - 1)];
-    return { x: gate.x, y: gate.y, z: gate.z, name: `GATE ${Math.min(rule.current + 1, gates.length)}`, radius: gate.radius };
+    const index = Math.min(rule.current, gates.length - 1);
+    const gate = gates[index];
+    TARGET.x = gate.x;
+    TARGET.y = gate.y;
+    TARGET.z = gate.z;
+    TARGET.name = NAMES[index];
+    TARGET.radius = gate.radius;
+    return TARGET;
   };
 
   rule.callout = function callout(state) {

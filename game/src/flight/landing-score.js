@@ -12,13 +12,20 @@ export const LANDING_GRADES = [
 ];
 
 // Where a point sits relative to a strip: metres along its axis from the centre and across it.
-export function stripCoordinates(strip, x, z) {
+// Called every step and every HUD frame, so it fills one reused object (or `out`): read the
+// fields straight away rather than keeping the object.
+const STRIP_COORDS = { along: 0, across: 0 };
+
+export function stripCoordinates(strip, x, z, out) {
   const rad = (strip.heading * Math.PI) / 180;
   const ax = Math.sin(rad);
   const az = -Math.cos(rad);
   const dx = x - strip.x;
   const dz = z - strip.z;
-  return { along: dx * ax + dz * az, across: dx * -az + dz * ax };
+  const c = out || STRIP_COORDS;
+  c.along = dx * ax + dz * az;
+  c.across = dx * -az + dz * ax;
+  return c;
 }
 
 export function isOnStrip(strip, x, z, margin) {
