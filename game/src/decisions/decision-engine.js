@@ -19,7 +19,7 @@ export function createDecisionEngine() {
       if (!active || index < 0 || index >= active.options.length) return null;
       const option = active.options[index];
       const effects = option.apply(ctx) || [];
-      const record = { id: active.id, title: active.title, choice: index, choiceLabel: option.label, byDefault: !!byDefault, effects, time: ctx.time };
+      const record = { id: active.id, title: active.title, choice: index, choiceLabel: option.label, byDefault: !!byDefault, quick: active.seconds - active.remaining < 3, effects, time: ctx.time };
       this.last = record;
       this.history.push(record);
       this.taken += 1;

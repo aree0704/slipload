@@ -1,14 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Hands in SLIPLOAD (Node 22, standard library only): a bush-freight flying game in three.js
+// (0.185.0, MIT, vendored as minified builds under game/vendor/) where unsecured cargo slides when
+// you bank or pitch hard, moving the centre of gravity so the aircraft pulls, trims and stalls
+// differently. The game is game/, static files a desktop browser loads offline. This program
+// checks the screenshots (3 or 4 JPEG or PNG files, the cover first by name), copies game/ and
+// screenshots/ to /output and writes /output/dossier.json with the vendored make.fun library.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// Serve it locally with `node serve.ts`, then open http://localhost:8080. The screenshots are
+// reproducible: `node tools/shoot.mjs` replays each `?shot=` scene listed in shots.json.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -21,6 +19,17 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// SLIPLOAD's own check: 3 or 4 screenshots, each a JPEG or PNG, and the game's entry page present.
+const shotFiles = existsSync(join(here, 'screenshots')) ? readdirSync(join(here, 'screenshots')).filter((n) => /\.(jpe?g|png)$/i.test(n)).sort() : [];
+if (shotFiles.length < 3 || shotFiles.length > 4) {
+  console.error(`slipload: expected 3 or 4 screenshots, found ${shotFiles.length}`);
+  process.exit(1);
+}
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('slipload: game/index.html is missing');
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

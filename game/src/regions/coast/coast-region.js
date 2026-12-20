@@ -10,6 +10,7 @@ const STRIP_Z = -300;
 export const coastRegion = {
   id: 'coast',
   name: 'CORALLIN COAST',
+  blurb: 'Reef coast: camps on the sand, Bellwick light on the headland, a sea breeze that carries every chute',
   shortName: 'CORALLIN',
   tagline: 'Reef shallows, Port Amarel and the Bellwick light',
   seed: 4411,

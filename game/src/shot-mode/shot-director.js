@@ -17,6 +17,8 @@ export function runShot(app, request, screens) {
   if (scene.screen) {
     // A menu scene: prepare the career the scene describes and show the screen.
     scene.prepare(app, screens, request.seed);
+    screens.frame(0);
+    app.renderFrame(1 / 60);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       window.__shotInfo = { shot: request.name, screen: scene.screen };
       window.__shotReady = true;

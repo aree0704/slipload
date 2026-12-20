@@ -10,6 +10,7 @@ const BAR_Z = -620;
 export const canyonRegion = {
   id: 'canyon',
   name: 'EMBERFALL CANYON',
+  blurb: 'Red-rock river canyon: tight bends, sandbars, walls that shade the river',
   shortName: 'EMBERFALL',
   tagline: 'Red-rock walls over the turquoise Tessaly River',
   seed: 7301,

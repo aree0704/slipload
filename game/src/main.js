@@ -6,6 +6,7 @@ import { stepCargoShift } from './flight/cargo-shift.js';
 import { MISSIONS } from './missions/mission-list.js';
 import { createGameApp } from './app/game-app.js';
 import { shotRequest, runShot } from './shot-mode/shot-director.js';
+import { createScreenFlow } from './screens/screen-flow.js';
 
 const viewCanvas = document.getElementById('view');
 const hudCanvas = document.getElementById('hud');
@@ -13,9 +14,12 @@ const app = createGameApp(viewCanvas, hudCanvas);
 window.__slipload = { app, MISSIONS, stepFlight, stepCargoShift };
 
 const shot = shotRequest();
+// Shots use a fresh in-memory career so they never read or write the player's save.
+const flow = createScreenFlow(app, document.getElementById('screens'), { memoryOnly: !!shot });
+window.__slipload.flow = flow;
 if (shot) {
-  runShot(app, shot, null);
+  runShot(app, shot, flow);
 } else {
-  app.startSortie(MISSIONS[0].id, { seed: 1 });
+  flow.title();
   app.start();
 }

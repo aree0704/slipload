@@ -8,6 +8,7 @@ import { contentCounts, countStrip } from './game-title.js';
 import { FLIGHT_DT } from '../flight/flight-step.js';
 import { missionById } from '../missions/mission-list.js';
 import { airframeById } from '../aircraft/airframe-hangar.js';
+import { refittedSpec } from '../career/refit-catalogue.js';
 import { regionById } from '../regions/region-list.js';
 import { buildWorld } from '../world/build-world.js';
 import { createHudRenderer } from '../hud/hud-renderer.js';
@@ -75,7 +76,8 @@ export function createGameApp(viewCanvas, hudCanvas) {
       this.endSortie();
       this.loadRegion(mission.region);
       const career = this.career;
-      const spec = airframeById(opts.airframeId || mission.airframe);
+      const baseSpec = airframeById(opts.airframeId || mission.airframe);
+      const spec = career ? refittedSpec(baseSpec, career.fittedRefits(baseSpec.id)) : baseSpec;
       session = createFlightSession({
         mission,
         spec,

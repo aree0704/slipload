@@ -10,5 +10,9 @@
   {
     "name": "3-emberfall-cockpit-final.jpg",
     "query": "?shot=cockpit&seed=1"
+  },
+  {
+    "name": "4-mission-board.jpg",
+    "query": "?shot=board&seed=1"
   }
 ]

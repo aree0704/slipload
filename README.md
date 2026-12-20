@@ -1,0 +1,99 @@
+# SLIPLOAD: freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner - 3 sorties in 3 types, 2 stages, 4 airframes, 6 refits, 26 feats
+
+**Loose freight slides when you bank or pitch hard: the centre of gravity moves, and the aircraft pulls, trims and stalls differently.**
+
+SLIPLOAD is a bush-freight flying game in stylised low-poly 3D. You fly freight for Pelican Post Air Freight, and Odalys at Pelican Base dispatches you over a red-rock river canyon and a reef coast. Every sortie carries crates held by a cargo net that grips only to about 24 degrees of bank. Turn harder, pull hard or land firmly, and the freight slides. The HUD then shows in numbers what that has done to the aircraft:
+
+- the centre of gravity in centimetres, drawn on a load diagram;
+- the roll pull it causes ("PULLS LEFT 12.5 DEG/S");
+- pitch trim, nose-heavy or tail-heavy;
+- the stall speed rising ("STALL 66 KT (+12)");
+- mass, and best climb rate.
+
+You can fly the load back by banking gently the other way, land to re-lash it, or answer a timed **decision card**.
+
+## The signature rule and the decisions
+
+- **Shifting cargo** (`game/src/flight/cargo-shift.js`, `handling-modifiers.js`): every step, the sideways push on the load comes from bank, roll rate and sideslip, and the fore-aft push from pitch and g. While that push is bigger than the net's grip, the crates slide toward the CG limits. Every step also recomputes these from the load and the damage: mass, CG offset, roll pull, trim shift, pitch stability, roll authority, lift factor, stall angle, stall speed and best climb.
+- **Decision cards** (`game/src/decisions/`), timed, with options on keys 1 and 2. Each option shows its cost in points, kilograms, knots, minutes and fuel. If the timer runs out, the default is taken.
+  - *Load has shifted*: jettison crates (points lost per crate, CG recentred) or press on with the load shifted (objective points x1.5 while it stays shifted).
+  - *Low fuel or damage*: divert to the nearest strip (keep x0.7 of the score on a full stop there) or press on (+90 if you finish).
+- **Damage by part**: engine, left wing, right wing, tail, gear and fuselage. A damaged part changes the handling. For example, "L WING 71% · lift -10% · pulls left" means the aircraft rolls toward the weak wing and stalls that wing first.
+
+## What is in it (true counts)
+
+- **3 sorties in 3 mission types**:
+  - *ring course*: gates below the canyon rim, a streak multiplier up to x5, and a speed-band bonus;
+  - *air drop*: crates onto marked camps; the chutes drift with the wind, and a predicted landing point is drawn on the sea;
+  - *ferry and land*: a glideslope and centreline approach with a PAPI and a scored touchdown.
+- **2 stages**: Emberfall Canyon (layered strata walls, a turquoise river with sandbars, pines, three airstrips) and Corallin Coast (reef shallows from pale to deep blue, surf foam, sea stacks, the Bellwick lighthouse, a harbour town, boats, a water lane).
+- **4 airframes**, built from named parts (fuselage, wings, struts, tail, propeller, gear or floats, livery stripes, registration letters, cabin glass, nacelles, spray boom):
+  - PP-1 Dunlin, a high-wing bush plane;
+  - PP-2 Skimmer, a floatplane;
+  - PP-3 Twin Heron, a twin with retractable gear;
+  - PP-4 Tansy, a duster.
+  Each has its own handling numbers. Pilot rank unlocks them.
+- **6 refits**, bought with career points. Each changes handling numbers: ratchet straps (the net holds to 32 degrees), long-range tank, vortex generators, a three-blade prop, heavy-duty gear and drooped wingtips.
+- **26 feats** in three groups (freight and decisions, flying, career). There are also bronze, silver and gold medals for each sortie, a pilot rank ladder, and a career saved in `localStorage`.
+- **Flight model** (`game/src/flight/`): lift, drag and side force with a soft stall; flaps and gear; engine thrust and RPM; fuel burn; wind with gusts; ground roll, touchdown, bounce and wing scrape. Landings are scored on sink rate, centreline and speed, and crashes state their cause.
+- **HUD**:
+  - top: the tagline and the count strip;
+  - mission panel with a roster;
+  - the decision card;
+  - load and balance panel with the CG diagram;
+  - compass tape, a status callout, and radio lines from Odalys with a portrait drawn in code;
+  - minimap and wind;
+  - airframe panel with a top-view silhouette, health per part and what each part does to the handling;
+  - systems panel;
+  - speed and altitude tapes with stall and Vref marks;
+  - a bottom instrument panel with six round gauges, RPM, fuel and oil gauges, throttle and flap levers, and annunciator lights;
+  - labels pinned in the world: the gate's distance and speed band, the runway number with distance and PAPI, and the predicted touchdown point.
+- **Chase and cockpit cameras**. In the cockpit the panel becomes the dashboard.
+- **Screens**: title, mission board (stages, sorties with type icons and medals, hangar, refit shop, pilot rank, feats, count strip), pause and debrief.
+
+## Controls
+
+| Keys | Action |
+| --- | --- |
+| W / S | pitch down / up |
+| A / D | roll |
+| Q / E | rudder |
+| R / F | throttle up / down |
+| Z / X | flaps down / up |
+| G | gear (twin) |
+| B | wheel brakes |
+| Space | release a crate (air drop) |
+| 1 / 2 | answer a decision card |
+| C | chase / cockpit camera |
+| Esc or P | pause |
+| Backspace | restart the sortie |
+| Mouse | hold the left button and move for the stick; right button to look around |
+
+## Running it
+
+```
+node serve.ts --port 8080      # then open http://localhost:8080
+```
+
+The game is plain static files under `game/`. It makes no network request at run time.
+
+- `tools/shoot.mjs` reproduces the screenshots. Each `?shot=<name>&seed=<n>` scene in `shots.json` flies the real rules forward with an autopilot for a fixed number of steps, then captures the frame through the DevTools protocol in headless Chromium.
+- `tools/playtest.mjs` plays the title, the board, three mission types, a crash and the debrief, and checks for NaN and console errors.
+- `tools/flight-check.mjs` checks the flight model of every airframe in Node.
+- `MAKEFUN_OUTPUT_DIR=out node main.ts` checks the screenshots and writes the hand-in.
+
+## Source layout
+
+The game's own code is in `game/src/`, in small modules, each with one job:
+
+- `flight/`: physics, cargo shift, handling, damage, landing and crash;
+- `aircraft/`: specs, blueprints and parts;
+- `terrain/`, `regions/`, `scatter/`, `water/`, `sky/`: the world;
+- `missions/` and `mission-types/`: sorties and rules;
+- `decisions/`;
+- `hud/` and `instruments/`;
+- `camera/`, `effects/`, `radio/`, `input/`, `career/`, `screens/`, `shot-mode/` and `app/`.
+
+## Licence
+
+The game code is the author's own (see `LICENSE`). **three.js 0.185.0** is vendored under its MIT licence, as its two minified builds only: `game/vendor/three.module.min.js` and `game/vendor/three.core.min.js`.

@@ -5,7 +5,7 @@ import { THEME, panel, text, fitText, healthColor } from './hud-theme.js';
 import { PARTS, PART_LABELS } from '../flight/damage-model.js';
 import { partEffect } from '../flight/handling-modifiers.js';
 
-function silhouette(g, cx, cy, s, health, twin, floats) {
+export function silhouette(g, cx, cy, s, health, twin, floats) {
   const col = (part) => healthColor(health[part]);
   g.lineWidth = 1.2;
   g.strokeStyle = 'rgba(6,16,31,0.9)';

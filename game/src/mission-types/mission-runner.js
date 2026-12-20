@@ -109,6 +109,14 @@ export function createMissionRunner(mission, ctx) {
           touchdowns: state.touchdownCount,
           bestStreak: rule.bestStreak || 0,
         },
+        cargo: {
+          carried: state.cargo.crates,
+          worstShift: state.cargo.worstShift,
+          slideMetres: state.cargo.slideMetres,
+          jettisoned: state.cargo.jettisoned,
+          relashed: state.cargo.relashed,
+        },
+        diverted: !!rule.divertStrip,
       };
     },
     dispose() {
