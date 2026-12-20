@@ -1,0 +1,104 @@
+// Runs one mission: builds the rule for its type, applies the endings every sortie shares
+// (crash, dry tanks on the ground, leaving the charter area) and produces the debrief result.
+
+import { RULE_FACTORIES, MISSION_TYPE_INFO } from './mission-type-registry.js';
+import { medalFor } from './medals.js';
+import { scoreLanding } from '../flight/landing-score.js';
+import { crashHeadline } from '../flight/crash-report.js';
+import { isUndamaged } from '../flight/damage-model.js';
+import { CORE_HALF } from '../terrain/terrain-grid.js';
+
+const BOUNDARY = CORE_HALF + 900;
+const END_DELAY = 2.6;
+
+export function createMissionRunner(mission, ctx) {
+  const factory = RULE_FACTORIES[mission.type];
+  const rule = factory(mission, ctx);
+  let endClock = 0;
+  let outClock = 0;
+  let result = null;
+  let stoppedDry = 0;
+  return {
+    mission,
+    rule,
+    typeInfo: MISSION_TYPE_INFO[mission.type],
+    get result() {
+      return result;
+    },
+    get ending() {
+      return !!rule.finished;
+    },
+    update(c) {
+      const state = c.state;
+      if (!rule.finished) {
+        rule.update(c);
+        if (state.crashed) {
+          rule.finish(false, crashHeadline(state.crashed));
+          c.radio.event('crash');
+        }
+        const out = Math.max(Math.abs(state.pos.x), Math.abs(state.pos.z)) > BOUNDARY;
+        if (out) {
+          outClock += c.dt;
+          if (outClock > 1 && outClock - c.dt <= 1) c.radio.event('boundary');
+          if (outClock > 14) rule.finish(false, 'LEFT THE CHARTER AREA');
+        } else {
+          outClock = 0;
+        }
+        if (state.fuel <= 0 && state.onGround && state.groundSpeed < 1 && !rule.finished) {
+          stoppedDry += c.dt;
+          if (stoppedDry > 2) rule.finish(false, 'OUT OF FUEL');
+        }
+      } else if (!result) {
+        // Keep the rule's visuals alive while the ending plays out.
+        if (rule.afterFinish) rule.afterFinish(c);
+        endClock += c.dt;
+        if (endClock >= END_DELAY) result = this.buildResult(state);
+      }
+    },
+    outOfBounds() {
+      return outClock > 0 ? Math.max(0, 14 - outClock) : -1;
+    },
+    buildResult(state) {
+      const success = rule.finished.success;
+      let landing = null;
+      if (state.touchdown && !state.crashed) landing = scoreLanding(state.touchdown, state.spec);
+      const rows = rule.ledger.map((r) => ({ label: r.count > 1 ? `${r.label} x${r.count}` : r.label, points: r.points }));
+      let score = rule.score;
+      if (success && isUndamaged(state)) {
+        rows.push({ label: 'No damage', points: 60 });
+        score += 60;
+      }
+      if (success && state.fuel / state.spec.fuelCapacity > 0.25) {
+        const bonus = Math.round((state.fuel / state.spec.fuelCapacity) * 40);
+        rows.push({ label: 'Fuel in hand', points: bonus });
+        score += bonus;
+      }
+      return {
+        missionId: mission.id,
+        airframeId: state.spec.id,
+        success,
+        reason: rule.finished.reason,
+        score: success ? score : Math.round(score * 0.25),
+        medal: medalFor(mission, score, success),
+        rows,
+        landing,
+        crash: state.crashed,
+        time: rule.elapsed,
+        events: Object.assign({}, rule.events),
+        flight: {
+          airTime: state.airTime,
+          distance: state.distanceFlown,
+          maxG: state.maxG,
+          lowestAgl: state.lowestAgl,
+          fuelLeft: state.fuel / state.spec.fuelCapacity,
+          health: Object.assign({}, state.health),
+          touchdowns: state.touchdownCount,
+          bestStreak: rule.bestStreak || 0,
+        },
+      };
+    },
+    dispose() {
+      rule.dispose();
+    },
+  };
+}
