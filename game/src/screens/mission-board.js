@@ -45,7 +45,8 @@ function stageBand(region, career, selectedId, onSelect) {
       el('span.stage-sub', { text: region.blurb || '' }),
       el('span.stage-count', { text: `${medals} / ${missions.length} MEDALLED` }),
     ]),
-    el('div.stage-sorties', {}, missions.map((m) => sortieCard(m, career, m.id === selectedId, onSelect))),
+    // Four to a row; a stage with five keeps them on one row so the board still fits the screen.
+    el(missions.length === 5 ? 'div.stage-sorties.five' : 'div.stage-sorties', {}, missions.map((m) => sortieCard(m, career, m.id === selectedId, onSelect))),
   ]);
 }
 

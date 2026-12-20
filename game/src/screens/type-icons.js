@@ -135,6 +135,20 @@ Object.assign(ICON_DRAWERS, {
     g.lineTo(s * 0.12, s * 0.32);
     g.fill();
   },
+  // A weaving line between two posts, with a crate riding it.
+  slalom(g, s, color) {
+    g.strokeStyle = color;
+    g.lineWidth = s * 0.1;
+    g.beginPath();
+    g.moveTo(s * 0.5, s * 0.95);
+    g.bezierCurveTo(s * 0.05, s * 0.7, s * 0.95, s * 0.35, s * 0.5, s * 0.05);
+    g.stroke();
+    g.fillStyle = '#ffffff';
+    g.fillRect(s * 0.12, s * 0.22, s * 0.1, s * 0.24);
+    g.fillRect(s * 0.78, s * 0.56, s * 0.1, s * 0.24);
+    g.fillStyle = '#c98a4a';
+    g.fillRect(s * 0.38, s * 0.4, s * 0.24, s * 0.2);
+  },
 });
 
 export function drawTypeIcon(g, kind, size, color) {

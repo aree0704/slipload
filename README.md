@@ -1,8 +1,8 @@
-# SLIPLOAD: freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner - 24 sorties in 10 types, 4 stages, 4 airframes, 6 refits, 33 feats
+# SLIPLOAD: freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner - 26 sorties in 11 types, 4 stages, 4 airframes, 6 refits, 34 feats
 
 **Loose freight slides when you bank or pitch hard: the centre of gravity moves, and the aircraft pulls, trims and stalls differently.**
 
-SLIPLOAD is a bush-freight flying game in stylised low-poly 3D. You fly freight for Pelican Post Air Freight, and Odalys at Pelican Base dispatches you over a red-rock river canyon and a reef coast. Every sortie carries crates held by a cargo net that grips only to about 24 degrees of bank. Turn harder, pull hard or land firmly, and the freight slides. The HUD then shows in numbers what that has done to the aircraft:
+SLIPLOAD is a bush-freight flying game in stylised low-poly 3D. You fly freight for Pelican Post Air Freight, and Odalys at Pelican Base dispatches you over four stages: a red-rock river canyon, a reef coast, an alpine valley and farmland downs. Every sortie carries crates held by a cargo net that grips only to about 24 degrees of bank. Turn harder, pull hard or land firmly, and the freight slides. The HUD then shows in numbers what that has done to the aircraft:
 
 - the centre of gravity in centimetres, drawn on a load diagram;
 - the roll pull it causes ("PULLS LEFT 12.5 DEG/S");
@@ -22,7 +22,7 @@ You can fly the load back by banking gently the other way, land to re-lash it, o
 
 ## What is in it (true counts)
 
-- **24 sorties in 10 mission types**. Each type has its own rule, its own HUD element and its own scoring, and every one of them carries a load that can shift:
+- **26 sorties in 11 mission types**. Each type has its own rule, its own HUD element and its own scoring, and every one of them carries a load that can shift:
   - *ring course* (4): gates below the rim, round the headland or down the alpine valley, a streak multiplier up to x5, and a speed-band bonus;
   - *air drop* (3): crates onto marked camps; the chutes drift with the wind, and a predicted landing point is drawn;
   - *ferry and land* (4): a glideslope and centreline approach with a PAPI and a scored touchdown, including a 14 kt crosswind;
@@ -32,7 +32,8 @@ You can fly the load back by banking gently the other way, land to re-lash it, o
   - *sea rescue* (1): swimmers show only by flare within 900 m; rafts must land within 40 m of them;
   - *photo survey* (2): pass each frame inside a box of ground track, height and bank;
   - *crop dusting* (2): boom on over the field lanes at 6 to 26 ft. Coverage is counted per lane, and spray above the band drifts and is wasted; the chemical hopper sloshes and empties as you spray;
-  - *engine-out glide* (2): the engine quits; glide reach is computed from the mass and the shift, so jettisoning crates stretches it.
+  - *engine-out glide* (2): the engine quits; glide reach is computed from the mass and the shift, so jettisoning crates stretches it;
+  - *cargo slalom* (2): gates set left and right of the line, flown with a slack net. Each gate pays for how centred the CG is as you pass it, so every turn has to be reversed firmly enough to walk the load back to the middle.
 - **4 stages**:
   - Emberfall Canyon: layered strata walls, a turquoise river with sandbars, pines, three airstrips;
   - Corallin Coast: reef shallows from pale to deep blue, surf foam, sea stacks, the Bellwick lighthouse, a harbour town, boats, a water lane;
@@ -45,7 +46,7 @@ You can fly the load back by banking gently the other way, land to re-lash it, o
   - PP-4 Tansy, a duster.
   Each has its own handling numbers. Pilot rank unlocks them.
 - **6 refits**, bought with career points. Each changes handling numbers: ratchet straps (the net holds to 32 degrees), long-range tank, vortex generators, a three-blade prop, heavy-duty gear and drooped wingtips.
-- **33 feats** in four groups (freight and decisions, flying, mission types, career). There are also bronze, silver and gold medals for each sortie, a pilot rank ladder, and a career saved in `localStorage`.
+- **34 feats** in four groups (freight and decisions, flying, mission types, career). There are also bronze, silver and gold medals for each sortie, a pilot rank ladder, and a career saved in `localStorage`.
 - **Flight model** (`game/src/flight/`): lift, drag and side force with a soft stall; flaps and gear; engine thrust and RPM; fuel burn; wind with gusts; ground roll, touchdown, bounce and wing scrape. Landings are scored on sink rate, centreline and speed, and crashes state their cause.
 - **HUD**:
   - top: the tagline and the count strip;

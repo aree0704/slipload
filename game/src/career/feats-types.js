@@ -11,4 +11,5 @@ export const TYPE_FEATS = [
   { id: 'deadStick', name: 'DEAD STICK', text: 'Land on the strip with the engine out', test: (r) => r.success && ev(r, 'deadStick') >= 1 },
   { id: 'ghost', name: 'GHOST', text: 'Finish a canyon run never seen above the ceiling', test: (r) => ev(r, 'neverSeen') >= 1 },
   { id: 'teamster', name: 'TEAMSTER', text: 'Deliver six crates on a shuttle', test: (r) => ev(r, 'delivered') >= 6 },
+  { id: 'levelHead', name: 'LEVEL HEAD', text: 'Pass five slalom gates with the load centred', test: (r) => ev(r, 'balancedGates') >= 5 },
 ];

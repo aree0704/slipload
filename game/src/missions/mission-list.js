@@ -24,6 +24,8 @@ import { coldharbourDusting } from './farmland/m21-coldharbour-dusting.js';
 import { riverMeadows } from './farmland/m22-river-meadows.js';
 import { downsDelivery } from './farmland/m23-downs-delivery.js';
 import { coldharbourGrass } from './farmland/m24-coldharbour-grass.js';
+import { spruceSlalom } from './alpine/m25-spruce-slalom.js';
+import { hedgerowSlalom } from './farmland/m26-hedgerow-slalom.js';
 
 export const MISSIONS = [
   tessalyGates,
@@ -50,6 +52,8 @@ export const MISSIONS = [
   riverMeadows,
   downsDelivery,
   coldharbourGrass,
+  spruceSlalom,
+  hedgerowSlalom,
 ].sort((a, b) => a.number - b.number);
 
 export function missionById(id) {

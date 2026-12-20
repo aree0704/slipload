@@ -43,5 +43,5 @@ export function drawMissionPanel(g, rect, view) {
   }
   y += 15;
   if (p.lines && p.lines[0]) fitText(g, p.lines[0], x, y, rect.w - 20, 11, THEME.dim);
-  drawRosterGrid(g, x, rect.y + rect.h - 22, rect.w - 20, view);
+  drawRosterGrid(g, x, rect.y + rect.h - (view.missionTotal > 20 ? 25 : 22), rect.w - 20, view);
 }
