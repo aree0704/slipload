@@ -68,6 +68,8 @@ export function buildAircraft(spec) {
     setCockpitView(inside) {
       for (const part of exteriorOnly) part.visible = !inside;
       cockpitFrame.visible = inside;
+      // From the seat the spinning disc would fill the windshield: show only a faint blur.
+      for (const p of propellers) p.fromSeat = inside;
     },
     dispose() {
       group.traverse((node) => {

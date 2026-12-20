@@ -2,9 +2,13 @@
 // many steps. Every number on screen comes from the rules running for those steps.
 
 import { coverScene } from './scene-cover.js';
+import { coastDropScene } from './scene-coast-drop.js';
+import { cockpitFinalScene } from './scene-cockpit-final.js';
 
 export const SHOT_SCENES = {
   cover: coverScene,
+  coast: coastDropScene,
+  cockpit: cockpitFinalScene,
 };
 
 export function shotSceneNames() {

@@ -1,3 +1,14 @@
 [
-  { "name": "1-emberfall-canyon-chase.jpg", "query": "?shot=cover&seed=1" }
+  {
+    "name": "1-emberfall-canyon-chase.jpg",
+    "query": "?shot=cover&seed=1"
+  },
+  {
+    "name": "2-corallin-coast-drop.jpg",
+    "query": "?shot=coast&seed=1"
+  },
+  {
+    "name": "3-emberfall-cockpit-final.jpg",
+    "query": "?shot=cockpit&seed=1"
+  }
 ]

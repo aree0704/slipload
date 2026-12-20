@@ -24,8 +24,9 @@ export function runwayStart(world, stripId, reverse) {
 }
 
 // In the air at a height above the higher of terrain and water.
+// With no world given, `agl` is taken as height above sea level.
 export function airStart(world, x, z, agl, heading, speedKt, extra) {
-  const ground = Math.max(world.heightAt(x, z), world.waterLevel);
+  const ground = world ? Math.max(world.heightAt(x, z), world.waterLevel) : 0;
   return Object.assign({ x, z, y: ground + agl, heading, speed: fromKnots(speedKt), onGround: false, throttle: 0.7 }, extra || {});
 }
 

@@ -56,7 +56,7 @@ export function createHudRenderer(canvas) {
 
       drawTopBar(g, LAYOUT.topBar, view.countStrip);
       drawMissionPanel(g, LAYOUT.mission, view);
-      drawDecisionCard(g, LAYOUT.decision, view.decisions, view.time);
+      if (!cockpit || view.decisions.active) drawDecisionCard(g, LAYOUT.decision, view.decisions, view.time);
       drawCompassTape(g, LAYOUT.compass, state.heading, targetBearing);
       const warning = flightWarning(state, view.outOfBounds);
       drawStatusCallout(g, LAYOUT.callout, warning || (rule.divertStrip ? { text: `DIVERT: LAND AT ${rule.divertStrip.name}`, tone: 'warn' } : rule.callout(state)));
@@ -68,7 +68,7 @@ export function createHudRenderer(canvas) {
       g.save();
       g.translate(0, shift);
       if (cockpit) {
-        const rect = { x: 150, y: 448, w: 980, h: 254 };
+        const rect = { x: 8, y: 448, w: 1264, h: 254 };
         drawInstrumentPanel(g, rect, { state, targetBearing, elevationOffset: view.elevationOffset, decisionActive: !!view.decisions.active, time: view.time }, true);
       } else {
         drawLoadPanel(g, LAYOUT.load, state, view.time);
@@ -81,11 +81,10 @@ export function createHudRenderer(canvas) {
       drawControlsStrip(g, LAYOUT.controls);
       g.restore();
       if (cockpit) {
-        // In the cockpit the tapes move up beside the windshield and the load panel stays.
+        // In the cockpit the tapes move up beside the windshield; the load diagram sits left.
         drawSpeedTape(g, { x: 316, y: 176, w: 74, h: 250 }, state);
         drawAltitudeTape(g, { x: 890, y: 176, w: 74, h: 250 }, state, view.elevationOffset);
-        drawLoadPanel(g, { x: 8, y: 380, w: 296, h: 170 }, state, view.time);
-        drawSystemsPanel(g, { x: 976, y: 368, w: 296, h: 182 }, state, view.refitNames);
+        if (!view.decisions.active) drawLoadPanel(g, { x: 8, y: 228, w: 296, h: 170 }, state, view.time);
       }
     },
   };

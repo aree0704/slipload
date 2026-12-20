@@ -1,8 +1,10 @@
 // Every mission in board order, with lookups by id, number and region.
 
 import { tessalyGates } from './canyon/m01-tessaly-gates.js';
+import { bellwickSupply } from './coast/m02-bellwick-supply.js';
+import { emberfallFinal } from './canyon/m03-emberfall-final.js';
 
-export const MISSIONS = [tessalyGates].sort((a, b) => a.number - b.number);
+export const MISSIONS = [tessalyGates, bellwickSupply, emberfallFinal].sort((a, b) => a.number - b.number);
 
 export function missionById(id) {
   return MISSIONS.find((m) => m.id === id) || MISSIONS[0];

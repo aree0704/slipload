@@ -51,12 +51,13 @@ export function drawInstrumentPanel(g, rect, view, cockpit) {
 
   const top = annY + 22;
   const space = rect.y + rect.h - top - 6;
-  const r = Math.min(space / 2 - 3, cockpit ? 82 : 58);
+  const r = Math.min(space / 2 - 3, cockpit ? 74 : 58);
   const cy = top + space / 2 + 1;
   const six = 6 * (r * 2 + 10);
   const engineR = r * 0.52;
-  const side = cockpit ? 0 : 0;
-  const startX = rect.x + (rect.w - six) / 2 + r + 5 + side - (cockpit ? 40 : 60);
+  // Centre the whole row: levers, the six, then the engine cluster.
+  const groupW = 84 + six + 22 + engineR * 4 + 8;
+  const startX = rect.x + (rect.w - groupW) / 2 + 84 + r + 5;
   const gap = r * 2 + 10;
   drawAirspeedIndicator(g, startX, cy, r, state);
   drawAttitudeIndicator(g, startX + gap, cy, r, state);

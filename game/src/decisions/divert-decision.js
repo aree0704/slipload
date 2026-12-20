@@ -23,7 +23,7 @@ export function buildDivertDecision(ctx, cause) {
   return {
     id: cause === 'fuel' ? 'divertFuel' : 'divertDamage',
     title: cause === 'fuel' ? 'LOW FUEL' : 'AIRFRAME DAMAGED',
-    seconds: 12,
+    seconds: 20,
     defaultIndex: 1,
     options: [
       {

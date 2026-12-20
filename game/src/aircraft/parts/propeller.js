@@ -46,6 +46,7 @@ export function animatePropeller(prop, rpm, dt) {
   prop.blades.rotation.z += (rpm / 60) * Math.PI * 2 * dt * 0.35;
   const blur = Math.min(1, Math.max(0, (rpm - 500) / 900));
   prop.blades.visible = blur < 0.98;
-  prop.disc.visible = blur > 0.02;
-  prop.ring.visible = blur > 0.02;
+  prop.disc.visible = blur > 0.02 && !prop.fromSeat;
+  prop.ring.visible = blur > 0.02 && !prop.fromSeat;
+  if (prop.fromSeat) prop.blades.visible = false;
 }

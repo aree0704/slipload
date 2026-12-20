@@ -30,7 +30,9 @@ export function drawDecisionCard(g, rect, decisions, time) {
   g.fillRect(rect.x + 1.5, rect.y + 1.5, rect.w - 3, 22);
   text(g, 'DECISION', rect.x + 10, rect.y + 18, 14, THEME.dark);
   text(g, `${Math.ceil(active.remaining)} s`, rect.x + rect.w - 10, rect.y + 18, 15, THEME.dark, 'right');
-  fitText(g, active.title, rect.x + 86, rect.y + 17, rect.w - 140, 11.5, THEME.dark);
+  g.fillStyle = 'rgba(0,0,0,0.35)';
+  g.fillRect(rect.x + 94, rect.y + 5, 1.5, 15);
+  fitText(g, active.title, rect.x + 102, rect.y + 17, rect.w - 150, 11.5, THEME.dark);
   bar(g, rect.x + 2, rect.y + 24, rect.w - 4, 4, active.remaining / active.seconds, THEME.bad, 'rgba(0,0,0,0.4)');
   let y = rect.y + 34;
   const rowH = (rect.h - 38) / active.options.length;
