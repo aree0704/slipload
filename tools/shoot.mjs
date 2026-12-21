@@ -31,7 +31,7 @@ async function capture(session, query, file) {
   let quality = 88;
   let image = await session.screenshot(quality);
   while (image.length > MAX_BYTES && quality > 50) {
-    quality -= 6;
+    quality -= 2;
     image = await session.screenshot(quality);
   }
   writeFileSync(file, image);

@@ -25,7 +25,7 @@ export function createChaseCamera(camera) {
 
       const low = env ? THREE.MathUtils.smoothstep(pos.y - floorAt(env, pos.x, pos.z), 3, 35) : 1;
       const bank = THREE.MathUtils.smoothstep(Math.abs(state.bank), 0.35, 1.1);
-      const orbit = -0.38 * (1 - 0.45 * bank) * (0.35 + 0.65 * low);
+      const orbit = (state.spec.id === 'dunlin' ? -0.46 : -0.38) * (1 - 0.45 * bank) * (0.35 + 0.65 * low);
       angle = started ? damp(angle, orbit, 3, dt) : orbit;
       forward.set(0, 0, -1).applyQuaternion(quat);
       forward.y *= 0.55;
@@ -40,7 +40,7 @@ export function createChaseCamera(camera) {
       camera.position.copy(pos).add(offset);
       if (env) camera.position.y = Math.max(camera.position.y, floorAt(env, camera.position.x, camera.position.z) + 1.8);
       // Look between the nose and the flight path. Blend out lateral lead near the ground.
-      target.copy(forward).addScaledVector(right, -angle * 0.79);
+      target.copy(forward).addScaledVector(right, -angle * 0.814);
       target.y -= 0.195 + 0.065 * THREE.MathUtils.smoothstep(Math.abs(state.bank), 0.1, 0.38);
       direction.lerp(target, k);
       target.copy(camera.position).add(direction);

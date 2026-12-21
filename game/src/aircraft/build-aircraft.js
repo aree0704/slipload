@@ -3,6 +3,7 @@
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { createAircraftMaterials } from './aircraft-materials.js';
+import { buildCargoBay } from './parts/cargo-bay.js';
 import { buildFuselage } from './parts/fuselage.js';
 import { buildWings } from './parts/wings.js';
 import { buildStruts } from './parts/struts.js';
@@ -39,6 +40,8 @@ export function buildAircraft(spec) {
   group.name = `aircraft-${spec.id}`;
 
   const fuselage = buildFuselage(blueprint, materials);
+  const bay = blueprint.cargoBay ? buildCargoBay(spec, materials) : null;
+  if (bay) fuselage.add(bay.group);
   const wings = buildWings(blueprint, materials);
   const struts = buildStruts(blueprint, materials);
   const tail = buildTail(blueprint, materials);
@@ -62,7 +65,7 @@ export function buildAircraft(spec) {
     blueprint,
     group,
     materials,
-    parts: { fuselage, wings, struts, tail, stripes, glass, nacelles, boom, registration, gear, propellers },
+    parts: { bay, fuselage, wings, struts, tail, stripes, glass, nacelles, boom, registration, gear, propellers },
     eye: new THREE.Vector3().fromArray(blueprint.eye),
     // Switches between the outside model and the view from the seat.
     setCockpitView(inside) {
@@ -75,6 +78,7 @@ export function buildAircraft(spec) {
       group.traverse((node) => {
         if (node.geometry) node.geometry.dispose();
       });
+      bay?.cases.dispose();
       registration.texture.dispose();
       registration.material.dispose();
       for (const key of Object.keys(materials)) materials[key].dispose();

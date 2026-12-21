@@ -59,9 +59,34 @@ try {
   await session.evaluate(STEP_HELPER);
 
   // 1. Ring course by hand: a hard bank to make the freight slide.
-  const ring = await session.evaluate(`window.__play(600, (s, i) => { s.controls.roll = i < 150 ? 0.8 : 0; s.controls.pitch = 0.15; })`);
-  check('ring course: 600 steps, no NaN', !ring.nan, JSON.stringify(ring));
+  const ring = await session.evaluate(`window.__play(200, (s, i) => { s.controls.roll = i < 150 ? 0.8 : 0; s.controls.pitch = 0.15; })`);
+  check('ring course: 200 steps, no NaN', !ring.nan, JSON.stringify(ring));
   check('ring course: hard bank shifts the load', Math.abs(ring.cargo) > 0.2, `side ${ring.cargo}`);
+
+  const bay = await session.evaluate(`(async () => {
+    const { app } = window.__slipload;
+    const { panelRects } = await import('./src/hud/hud-layout.js');
+    const s = app.session;
+    const cases = s.aircraft.parts.bay.cases;
+    s.frame(1/60);
+    const before = cases.count;
+    const side = cases.instanceMatrix.array[12];
+    const tilt = cases.instanceMatrix.array[1];
+    const rect = panelRects(innerWidth, innerHeight, false, true).decision;
+    app.setPaused(false);
+    document.getElementById('view').dispatchEvent(new MouseEvent('mousedown', {
+      button: 0, clientX: rect.x + rect.w/2, clientY: rect.y + rect.h*0.45
+    }));
+    app.setPaused(true);
+    s.step();
+    s.frame(1/60);
+    return { before, side, tilt, after: cases.count, actual: s.state.cargo.crates,
+      choice: s.decisions.last?.choice, stick: app.mouse.stick.active,
+      recentered: Math.abs(cases.instanceMatrix.array[12]) < Math.abs(side) };
+  })()`);
+  check('Dunlin bay shifts and tilts with the load', Math.abs(bay.side - ring.cargo) < 0.01 && Math.abs(bay.tilt) > 0.01, JSON.stringify(bay));
+  check('click jettisons two cases and recentres the rack without grabbing the stick',
+    bay.choice === 0 && !bay.stick && bay.recentered && bay.before - bay.after === 2 && bay.after === bay.actual);
 
   // 2. Deliberate crash: full nose-down.
   const crash = await session.evaluate(`window.__play(2400, (s) => { s.controls.pitch = -1; s.controls.roll = 0; })`);
@@ -75,6 +100,24 @@ try {
   await session.evaluate(`window.__slipload.flow.fly(window.__slipload.MISSIONS[1].id); window.__slipload.app.setPaused(true); true`);
   const drop = await session.evaluate(`window.__play(900, (s, i) => { s.controls.roll = 0; s.controls.pitch = 0.05; if (i % 180 === 60) s.controls.action = true; })`);
   check('air drop: crates released, no NaN', !drop.nan && drop.drops >= 3, JSON.stringify(drop));
+
+  const divert = await session.evaluate(`(async () => {
+    const { buildDivertDecision } = await import('./src/decisions/divert-decision.js');
+    const { AIRFRAMES } = await import('./src/aircraft/airframe-hangar.js');
+    const { ctx, world, state, decisions } = window.__slipload.app.session;
+    const water = world.strips.find(strip => strip.water);
+    const destinations = AIRFRAMES.map(spec => {
+      const trial = { ...ctx, state: { ...state, spec, pos: water }, rule: { note() {} }, radio: { say() {} } };
+      buildDivertDecision(trial, 'fuel').options[0].apply(trial);
+      return [spec.id, trial.rule.divertStrip.id, !!trial.rule.divertStrip.water === !!spec.floats];
+    });
+    decisions.clear();
+    decisions.raise(buildDivertDecision(ctx, 'fuel'));
+    const record = decisions.update(decisions.active.seconds, ctx);
+    return { destinations, defaulted: record.byDefault && record.choice === 1 && ctx.rule.finishBonus > 0 };
+  })()`);
+  check('coast diversion respects landing gear', divert.destinations.every(row => row[2]), JSON.stringify(divert.destinations));
+  check('countdown takes the marked press-on bonus', divert.defaulted);
 
   // 4. Approach and landing flown by the cockpit scene's autopilot, then brakes and idle.
   await session.evaluate(`window.__slipload.flow.fly(window.__slipload.MISSIONS[2].id); window.__slipload.app.setPaused(true); true`);

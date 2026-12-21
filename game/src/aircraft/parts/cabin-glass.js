@@ -61,7 +61,7 @@ function crewWindow(group, pane, side, materials) {
   const place = (name, material, x, y, z, w, h, length) => {
     const shape = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 7), material);
     shape.scale.set(w, h, length);
-    shape.position.set(side * x, y, z);
+    shape.position.set(side * (x + 0.08), y, z - 0.22);
     shape.name = name;
     group.add(shape);
   };
@@ -70,9 +70,10 @@ function crewWindow(group, pane, side, materials) {
   place('flight-helmet', materials.helmet, 0.68, 0.647, -0.23, 0.145, 0.166, 0.198);
   place('ear-cup', materials.dark, 0.79, 0.56, -0.18, 0.04, 0.08, 0.07);
   pane.material = materials.windshield;
-  pane.position.x = side * 0.84;
+  pane.position.x = side * 0.92;
+  pane.position.z -= 0.22;
   pane.scale.set(0.5, 1.23, 1);
   const frame = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.74, 1), materials.glass);
-  frame.position.set(side * 0.57, 0.46, -0.25);
+  frame.position.set(side * 0.65, 0.46, pane.position.z);
   group.add(frame);
 }

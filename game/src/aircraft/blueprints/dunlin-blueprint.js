@@ -1,17 +1,18 @@
 // Shape of the PP-1 Dunlin: strut-braced high wing, tailwheel gear with fat tyres, one engine.
 
 export const dunlinBlueprint = {
+  cargoBay: true,
   fuselage: [
     { z: -2.75, w: 0.8, h: 0.85, y: -0.05 },
     { z: -2.35, w: 1.14, h: 1.16, y: -0.02 },
     { z: -1.35, w: 1.24, h: 1.28, y: 0 },
     { z: -0.75, w: 1.3, h: 1.62, y: 0.14 },
-    { z: 0.95, w: 1.26, h: 1.6, y: 0.14 },
-    { z: 2.3, w: 0.86, h: 1.0, y: 0.18 },
+    { z: 0.36, w: 1.3, h: 1.62, y: 0.14 },
+    { z: 3.36, w: 0.62, h: 0.72, y: 0.03 },
     { z: 5.0, w: 0.16, h: 0.34, y: 0.3 },
   ],
   cowlRing: { z: -2.5, w: 1.16, h: 1.18, length: 0.34 },
-  stripe: { from: -2.2, to: 4.4, y: -0.19, height: 0.16 },
+  stripe: { from: -2.2, to: 0.36, y: -0.19, height: 0.16 },
   wing: { y: 1.05, z: -0.95, rootX: 0.0, halfSpan: 5.5, rootChord: 1.75, tipChord: 1.3, thickness: 0.24, dihedralDeg: 1.5, sweep: 0.05, tipAccent: 0.8 },
   struts: [
     { from: [0.6, -0.52, -0.5], to: [2.7, 1.02, -0.45] },
@@ -36,7 +37,6 @@ export const dunlinBlueprint = {
     windshield: { z: -0.95, y: 0.5, w: 1.2, h: 0.62, tilt: -0.6 },
     side: [
       { z: -0.25, y: 0.46, length: 0.95, h: 0.5, w: 1.33 },
-      { z: 0.75, y: 0.46, length: 0.75, h: 0.46, w: 1.29 },
     ],
   },
   registrationZ: 2.29,

@@ -11,15 +11,17 @@ export const PRESS_ON_BONUS = 90;
 
 export function buildDivertDecision(ctx, cause) {
   const state = ctx.state;
-  const strip = nearestStrip(ctx.world.strips, state.pos.x, state.pos.z);
-  const dist = Math.hypot(strip.x - state.pos.x, strip.z - state.pos.z);
-  const speed = Math.max(state.groundSpeed, 30);
-  const minutesToStrip = dist / speed / 60;
-  const flow = Math.max(fuelFlow(state), 0.05);
-  const fuelMinutes = state.fuel / flow / 60;
-  const fuelToStrip = Math.round(minutesToStrip * 60 * flow);
-  const part = worstPart(state);
-  const why = cause === 'fuel' ? `FUEL ${Math.round(fuelMinutes)} MIN LEFT` : `${PART_LABELS[part]} AT ${Math.round(state.health[part] * 100)}%`;
+  // A sea lane is a ditching for wheels, even when it is the closest strip.
+  const strips = state.spec.floats ? ctx.world.strips : ctx.world.strips.filter(s => !s.water);
+  const strip = nearestStrip(strips, state.pos.x, state.pos.z);
+  function risk() {
+    if (cause === 'fuel') {
+      const minutes = state.fuel / Math.max(fuelFlow(state), 0.05) / 60;
+      return `${minutes.toFixed(1)} MIN FUEL`;
+    }
+    const part = worstPart(state);
+    return `${PART_LABELS[part]} AT ${Math.round(state.health[part] * 100)}%`;
+  }
   return {
     id: cause === 'fuel' ? 'divertFuel' : 'divertDamage',
     title: cause === 'fuel' ? 'LOW FUEL' : 'AIRFRAME DAMAGED',
@@ -28,7 +30,10 @@ export function buildDivertDecision(ctx, cause) {
     options: [
       {
         label: `DIVERT TO ${strip.name}`,
-        lines: [`${formatDistance(dist)}  ${minutesToStrip.toFixed(1)} MIN  BURNS ${fuelToStrip} KG`, `KEEP ${Math.round(ctx.rule.score * DIVERT_KEEP)} PTS (x${DIVERT_KEEP}), SORTIE ENDS ON LANDING`],
+        get consequence() {
+          const dist = Math.hypot(strip.x - state.pos.x, strip.z - state.pos.z);
+          return `${formatDistance(dist)}  ·  LAND TO KEEP ${Math.round(DIVERT_KEEP * 100)}% OF SCORE`;
+        },
         apply(c) {
           c.rule.divertStrip = strip;
           c.rule.note('diverted');
@@ -38,12 +43,14 @@ export function buildDivertDecision(ctx, cause) {
       },
       {
         label: 'PRESS ON',
-        lines: [`+${PRESS_ON_BONUS} PTS IF YOU FINISH  ${why}`, cause === 'fuel' ? 'DRY TANKS MEAN A GLIDE TO WHEREVER' : 'DAMAGE WORSENS WITH G AND SPEED'],
+        get consequence() {
+          return `+${PRESS_ON_BONUS} PTS ON FINISH  ·  ${risk()}`;
+        },
         apply(c) {
           c.rule.finishBonus = (c.rule.finishBonus || 0) + PRESS_ON_BONUS;
           c.rule.note('pressedOn');
           c.radio.say('Your call. Fly it gently and finish the job.', 4);
-          return [`+${PRESS_ON_BONUS} PTS ON FINISH`, why];
+          return [`+${PRESS_ON_BONUS} PTS ON FINISH`, risk()];
         },
       },
     ],

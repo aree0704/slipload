@@ -8,12 +8,6 @@ import { toKnots } from '../core/units.js';
 export const JETTISON_COST = 45;
 export const PRESS_ON_FACTOR = 1.5;
 
-// Handling numbers for the same aircraft with a changed load, without touching the real one.
-export function previewHandling(state, cargo) {
-  const copy = { spec: state.spec, fuel: state.fuel, flaps: state.flaps, health: state.health, cargo, handling: createHandling(state.spec) };
-  return updateHandling(copy);
-}
-
 function pullText(h) {
   const deg = (h.rollPull * 180) / Math.PI;
   return Math.abs(deg) < 0.5 ? 'FLIES TRUE' : `PULLS ${deg > 0 ? 'R' : 'L'} ${Math.abs(deg).toFixed(1)}\u00b0/S`;
@@ -22,12 +16,18 @@ function pullText(h) {
 export function buildLoadShiftDecision(ctx) {
   const state = ctx.state;
   const cargo = state.cargo;
-  const count = Math.max(1, Math.ceil(cargo.crates / 3));
-  const after = Object.assign({}, cargo);
-  jettisonCrates(after, count);
-  const hAfter = previewHandling(state, after);
+  // Refresh the preview from the current flaps, fuel, damage and remaining
+  // freight. An air drop can change the count while this choice is open.
+  const requested = Math.ceil(cargo.crates / 3);
+  const preview = { spec: state.spec, health: state.health, cargo: {}, handling: createHandling(state.spec) };
+  function afterJettison() {
+    preview.fuel = state.fuel;
+    preview.flaps = state.flaps;
+    Object.assign(preview.cargo, cargo);
+    jettisonCrates(preview.cargo, requested);
+    return Math.round(toKnots(updateHandling(preview).stallSpeed));
+  }
   const hNow = state.handling;
-  const kg = Math.round(count * cargo.crateMass);
   return {
     id: 'loadShift',
     title: 'LOAD HAS SHIFTED',
@@ -35,20 +35,30 @@ export function buildLoadShiftDecision(ctx) {
     defaultIndex: 1,
     options: [
       {
-        label: `JETTISON ${count} CRATE${count > 1 ? 'S' : ''}`,
-        lines: [`-${count * JETTISON_COST} PTS  -${kg} KG  STALL ${Math.round(toKnots(hAfter.stallSpeed))} KT`, `CG BACK IN THE BOX  ${pullText(hAfter)}`],
+        get label() {
+          const n = Math.min(requested, cargo.crates);
+          return `JETTISON ${n} CRATE${n === 1 ? '' : 'S'}`;
+        },
+        get consequence() {
+          const n = Math.min(requested, cargo.crates);
+          return `−${n * JETTISON_COST} PTS  ·  −${Math.round(n * cargo.crateMass)} KG  ·  STALL ${afterJettison()} KT`;
+        },
         apply(c) {
-          const n = jettisonCrates(c.state.cargo, count);
+          const stall = afterJettison();
+          const n = jettisonCrates(c.state.cargo, requested);
+          const kg = Math.round(n * cargo.crateMass);
           c.rule.addScore(-n * JETTISON_COST, 'Freight jettisoned');
           c.rule.note('jettisoned', n);
           for (let i = 0; i < n; i++) c.stage.drops.drop('crate', c.state.pos, c.state.vel, null);
-          c.radio.say(`${n} crate${n > 1 ? 's' : ''} out the door. She should fly straight now.`, 4);
-          return [`${n} CRATES GONE: -${n * JETTISON_COST} PTS, -${kg} KG`, `STALL NOW ${Math.round(toKnots(hAfter.stallSpeed))} KT`];
+          c.radio.say(`${n} crate${n > 1 ? 's' : ''} out the door. Check your trim.`, 4);
+          return [`${n} CRATES GONE: -${n * JETTISON_COST} PTS, -${kg} KG`, `STALL NOW ${stall} KT`];
         },
       },
       {
-        label: 'PRESS ON SHIFTED',
-        lines: [`POINTS x${PRESS_ON_FACTOR} WHILE SHIFTED  STALL ${Math.round(toKnots(hNow.stallSpeed))} KT (+${hNow.stallDeltaKt.toFixed(0)})`, `${pullText(hNow)}  FLY IT BACK OR LAND TO RE-LASH`],
+        label: 'PRESS ON',
+        get consequence() {
+          return `×${PRESS_ON_FACTOR} PTS WHILE SHIFTED  ·  STALL ${Math.round(toKnots(hNow.stallSpeed))} KT`;
+        },
         apply(c) {
           c.rule.pressOnFactor = PRESS_ON_FACTOR;
           c.rule.note('pressedOn');

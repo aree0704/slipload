@@ -12,6 +12,7 @@ export function createAircraftAnimator(aircraft) {
   return {
     update(state, dt) {
       const group = aircraft.group;
+      parts.bay?.update(state.cargo);
       group.position.copy(state.pos);
       group.quaternion.copy(state.quat);
       for (const prop of parts.propellers) animatePropeller(prop, state.engine.rpm, dt);

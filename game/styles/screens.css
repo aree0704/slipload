@@ -32,17 +32,18 @@
 .title-card { width: 720px; padding: 26px 34px; background: rgba(9, 24, 44, 0.84); border: 1px solid rgba(120, 200, 255, 0.55); border-radius: 12px; text-align: center; }
 .title-company { color: #a9c3dc; font-size: 13px; letter-spacing: 0.3em; }
 .title-name { margin: 4px 0; font-size: 84px; letter-spacing: 0.12em; color: #ffc53d; text-shadow: 0 4px 0 #8a4b12; }
-.title-tagline { font-size: 15px; color: #f2f8ff; }
+.title-tagline { font-size: 29px; color: #f2f8ff; }
 .title-counts { margin: 12px 0; color: #58e1ff; font-size: 15px; }
 .title-rules { text-align: left; font-size: 13px; color: #a9c3dc; font-weight: normal; margin: 10px 0 18px; }
 .title-rules div { margin: 4px 0; }
 
 /* ---- board ---- */
 .board { background: linear-gradient(180deg, rgba(6, 16, 31, 0.05), rgba(6, 16, 31, 0.3)); }
-.board-top { height: 24px; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: rgba(6, 16, 31, 0.9); border-bottom: 2px solid #ffc53d; }
+.board-top { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: rgba(6, 16, 31, 0.9); border-bottom: 2px solid #ffc53d; }
 .board-name { color: #ffc53d; font-size: 17px; letter-spacing: 0.06em; }
-.board-tagline { font-size: 13px; }
-.board-counts { text-align: center; font-size: 15px; color: #06101f; background: #58e1ff; padding: 3px 0; letter-spacing: 0.04em; }
+.board-tagline { font-size: 33px; border-left: 2px solid #ffc53d; padding-left: 14px; }
+.board-counts { margin-left: auto; text-align: right; font-size: 19px; color: #58e1ff; }
+.board-counts div + div { font-size: 13.5px; color: #c9deef; }
 .board-body { display: grid; grid-template-columns: 290px 1fr 330px; gap: 8px; padding: 8px; height: calc(100% - 60px); box-sizing: border-box; }
 .board-pilot, .board-hangar, .stage, .brief {
   background: rgba(9, 24, 44, 0.86);

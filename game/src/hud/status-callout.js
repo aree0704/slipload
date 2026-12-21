@@ -1,7 +1,7 @@
 // Status callout: one line under the compass saying where you stand against the objective
 // ("ON LINE FOR GATE 3"), green when good, amber or red when not. Warnings take it over.
 
-import { THEME, text, roundRect, toneColor, fontOf } from './hud-theme.js';
+import { THEME, fitText, roundRect, toneColor, fontOf } from './hud-theme.js';
 
 // The most urgent flight warning, or null: these outrank the mission callout.
 export function flightWarning(state, outOfBoundsSeconds) {
@@ -17,7 +17,7 @@ export function drawStatusCallout(g, rect, callout) {
   if (!callout) return;
   const color = toneColor(callout.tone);
   g.font = fontOf(14);
-  const w = Math.min(rect.w + 120, g.measureText(callout.text).width + 34);
+  const w = Math.min(rect.w, g.measureText(callout.text).width + 34);
   const x = rect.x + rect.w / 2 - w / 2;
   roundRect(g, x, rect.y, w, rect.h, 5);
   g.fillStyle = 'rgba(6, 16, 31, 0.86)';
@@ -29,5 +29,5 @@ export function drawStatusCallout(g, rect, callout) {
   g.beginPath();
   g.arc(x + 13, rect.y + rect.h / 2, 4.5, 0, Math.PI * 2);
   g.fill();
-  text(g, callout.text, x + 24, rect.y + 17, 14, color);
+  fitText(g, callout.text, x + 24, rect.y + 17, w - 34, 14, color);
 }

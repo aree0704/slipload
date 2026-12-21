@@ -21,7 +21,7 @@ import { createRng } from '../core/random.js';
 import { MISSIONS } from '../missions/mission-list.js';
 import { spawnHeight } from '../missions/spawn-helpers.js';
 
-// options: { mission, spec, world, scene, camera, seed, refits, medals, countStrip, refitNames }
+// options: { mission, spec, world, scene, camera, seed, refits, countStrip, refitNames }
 export function createFlightSession(options) {
   const { mission, spec, world, scene, camera } = options;
   const seed = options.seed || 1;
@@ -74,8 +74,7 @@ export function createFlightSession(options) {
     prediction,
     typeInfo: runner.typeInfo,
     missionTotal: MISSIONS.length,
-    medals: options.medals || {},
-    countStrip: options.countStrip || '',
+    countStrip: options.countStrip,
     refitNames: options.refitNames || [],
     mapImage: buildMinimapImage(world),
     elevationOffset: world.region.elevationOffset || 0,

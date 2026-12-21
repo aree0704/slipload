@@ -5,7 +5,7 @@ import { AIRFRAMES } from '../aircraft/airframe-hangar.js';
 
 export const GAME_NAME = 'SLIPLOAD';
 export const COMPANY = 'PELICAN POST AIR FREIGHT';
-export const TAGLINE = 'LOOSE FREIGHT SLIDES IN HARD TURNS: THE CG MOVES, SHE PULLS AND STALLS SOONER';
+export const TAGLINE = 'CARGO SLIDES. FIGHT THE ROLL.';
 export const HOOK = 'freight flying where loose cargo slides in hard turns, moving the CG so she pulls and stalls sooner';
 
 // Counts of what the game holds; the stages, refits and feats are filled in by their modules.
@@ -23,11 +23,15 @@ export function contentCounts(extra) {
 }
 
 export function countStrip(counts) {
-  const parts = [`${counts.sorties} SORTIES`, `${counts.stages} STAGES`, `${counts.airframes} AIRFRAMES`];
+  // Once unlocked, any hangar selection can fly any sortie. Weather and
+  // region come with the sortie, and purchased refits are fitted automatically.
+  const { sorties, airframes } = counts;
+  const product = `${sorties} SORTIES × ${airframes} AIRFRAMES = ${sorties * airframes} FLIGHTS`;
+  const parts = [`${counts.types} TYPES`, `${counts.stages} STAGES`];
   if (counts.refits) parts.push(`${counts.refits} REFITS`);
   if (counts.feats) parts.push(`${counts.feats} FEATS`);
   parts.push(`${counts.medals} MEDALS`);
-  return parts.join('  \u00b7  ');
+  return { product, extras: parts.join(' · ') };
 }
 
 export function fullTitle(counts) {

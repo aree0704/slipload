@@ -6,7 +6,13 @@ import { loftBody } from './part-shapes.js';
 export function buildFuselage(blueprint, materials) {
   const group = new THREE.Group();
   group.name = 'fuselage';
-  const body = new THREE.Mesh(loftBody(blueprint.fuselage, 10, 0.72), materials.body);
+  const sections = blueprint.fuselage;
+  if (blueprint.cargoBay) {
+    const boom = new THREE.Mesh(loftBody(sections.slice(-2), 10, 0.72), materials.body);
+    boom.name = 'tail-boom';
+    group.add(boom);
+  }
+  const body = new THREE.Mesh(loftBody(blueprint.cargoBay ? sections.slice(0, -2) : sections, 10, 0.72), materials.body);
   body.name = 'fuselage-body';
   group.add(body);
 

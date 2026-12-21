@@ -1,8 +1,7 @@
 // Mission panel (top left): sortie number of total, name, stage, objective, the type's counter
-// with progress dots, distance to the next target, the streak tag and the roster grid.
+// with progress dots, distance to the next target and the streak tag.
 
 import { THEME, panel, text, fitText, pill } from './hud-theme.js';
-import { drawRosterGrid } from './roster-grid.js';
 import { formatDistance } from '../core/units.js';
 
 const DOT_COLORS = { hit: THEME.good, miss: THEME.bad, next: THEME.amber, todo: 'rgba(255,255,255,0.28)' };
@@ -43,5 +42,4 @@ export function drawMissionPanel(g, rect, view) {
   }
   y += 15;
   if (p.lines && p.lines[0]) fitText(g, p.lines[0], x, y, rect.w - 20, 11, THEME.dim);
-  drawRosterGrid(g, x, rect.y + rect.h - (view.missionTotal > 20 ? 25 : 22), rect.w - 20, view);
 }

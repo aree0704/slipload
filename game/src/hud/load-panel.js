@@ -71,8 +71,8 @@ export function drawLoadPanel(g, rect, state, time) {
   let y = rect.y + 42;
   const sideCm = Math.round(Math.abs(cargo.side) * 100);
   const aftCm = Math.round(Math.abs(cargo.aft) * 100);
-  const cg = sideCm < 1 && aftCm < 1 ? 'CG CENTRED' : `CG ${sideCm} CM ${cargo.side >= 0 ? 'R' : 'L'}  ${aftCm} CM ${cargo.aft >= 0 ? 'AFT' : 'FWD'}`;
-  fitText(g, cg, x, y, rect.w - 94, 13, shifted ? THEME.amber : THEME.good);
+  const offset = sideCm < 1 && aftCm < 1 ? 'LOAD CENTRED' : `LOAD ${sideCm} CM ${cargo.side >= 0 ? 'R' : 'L'}  ${aftCm} CM ${cargo.aft >= 0 ? 'AFT' : 'FWD'}`;
+  fitText(g, offset, x, y, rect.w - 94, 13, shifted ? THEME.amber : THEME.good);
   y += 19;
   fitText(g, pullDescription(h), x, y, rect.w - 94, 12, Math.abs(h.rollPull) > 0.01 ? THEME.amber : THEME.text);
   y += 17;

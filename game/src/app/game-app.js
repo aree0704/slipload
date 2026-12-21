@@ -28,10 +28,14 @@ export function createGameApp(viewCanvas, hudCanvas) {
   const composer = fx ? createFlightComposer(renderer, scene, camera) : null;
   const hud = createHudRenderer(hudCanvas);
   const keyboard = createKeyboard(window);
-  const mouse = createMouseStick(viewCanvas);
   let world = null;
   let session = null;
   let paused = false;
+  const mouse = createMouseStick(viewCanvas, event => {
+    if (paused || !session?.decisions.active) return false;
+    const index = hud.decisionIndex(event, session.decisions.active);
+    return index >= 0 && !!session.decide(index);
+  });
   let running = false;
   let lastTime = 0;
   let accumulator = 0;
@@ -95,7 +99,6 @@ export function createGameApp(viewCanvas, hudCanvas) {
         seed: opts.seed || 1,
         refits: career ? career.fittedRefits(spec.id) : {},
         refitNames: career ? career.fittedRefitNames(spec.id) : [],
-        medals: career ? career.medalsByNumber() : {},
         countStrip: countStrip(contentCounts(this.extraCounts)),
       });
       session.stage.setViewport(size.height * renderer.getPixelRatio(), camera.fov);

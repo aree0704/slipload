@@ -39,9 +39,12 @@ for (const [width, height] of sizes) {
       css: [innerWidth, innerHeight],
       chase: m.panelRects(innerWidth, innerHeight, false),
       cockpit: m.panelRects(innerWidth, innerHeight, true),
+      chaseIdle: m.panelRects(innerWidth, innerHeight, false, false),
+      cockpitIdle: m.panelRects(innerWidth, innerHeight, true, false),
     }))`));
     const [cw, ch] = measured.css;
-    const found = [...problems(measured.chase, cw, ch).map((p) => `chase: ${p}`), ...problems(measured.cockpit, cw, ch).map((p) => `cockpit: ${p}`)];
+    const found = ['chase', 'cockpit', 'chaseIdle', 'cockpitIdle'].flatMap(mode =>
+      problems(measured[mode], cw, ch).map(p => `${mode}: ${p}`));
     for (const e of session.errors()) found.push(`console ${e.type}: ${e.text.slice(0, 160)}`);
     const file = `/tmp/layout-${width}x${height}.jpg`;
     writeFileSync(file, await session.screenshot(80));

@@ -55,11 +55,11 @@ export function drawAirframePanel(g, rect, state) {
     g.fillRect(x + 108, y - 8, 37, 7);
     g.fillStyle = color;
     g.fillRect(x + 108, y - 8, 37 * value, 7);
-    y += 12;
+    y += 11;
     const effect = partEffect(part, value, state.handling);
     if (effect) {
       fitText(g, `\u2192 ${effect}`, x + 6, y, 141, 11.5, color);
-      y += 12;
+      y += 10;
     } else {
       y += 6;
     }

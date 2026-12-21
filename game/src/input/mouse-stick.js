@@ -1,7 +1,7 @@
 // Mouse flying: hold the left button and move from where you pressed to deflect the stick,
 // wheel for throttle, right-drag to look around in the cockpit.
 
-export function createMouseStick(canvas) {
+export function createMouseStick(canvas, handlePress) {
   const stick = { active: false, x: 0, y: 0, wheel: 0, lookYaw: 0, lookPitch: 0, looking: false };
   let originX = 0;
   let originY = 0;
@@ -10,6 +10,7 @@ export function createMouseStick(canvas) {
   const RANGE = 150;
   function onDown(event) {
     if (event.button === 0) {
+      if (handlePress?.(event)) return;
       stick.active = true;
       originX = event.clientX;
       originY = event.clientY;

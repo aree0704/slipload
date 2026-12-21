@@ -91,8 +91,11 @@ export function buildMissionBoard(options) {
     el('header.board-top', {}, [
       el('span.board-name', { text: GAME_NAME }),
       el('span.board-tagline', { text: TAGLINE }),
+      el('div.board-counts', {}, [
+        el('div', { text: options.countStrip.product }),
+        el('div', { text: options.countStrip.extras }),
+      ]),
     ]),
-    el('div.board-counts', { text: options.countStrip }),
     el('div.board-body', {}, [
       withLegend(buildPilotColumn(career, options.counts)),
       el('div.board-stages', {}, [

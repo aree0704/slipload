@@ -30,6 +30,11 @@ export function buildRegistration(blueprint, spec) {
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 0.58), material);
     plate.position.set((half + 0.06) * side, blueprint.registrationY + 0.22, blueprint.registrationZ);
     plate.rotation.y = (side * (Math.PI - 0.27)) / 2;
+    if (blueprint.cargoBay) {
+      plate.position.set(0.98 * side, -0.675, 1.9);
+      plate.rotation.y = side * Math.PI / 2;
+      plate.scale.set(1.26, 0.45, 1);
+    }
     plate.name = side > 0 ? 'registration-right' : 'registration-left';
     group.add(plate);
   }

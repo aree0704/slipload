@@ -17,6 +17,8 @@ export function createDecisionTriggers(engine) {
   return {
     update(ctx) {
       const state = ctx.state;
+      // A drop or delivery can empty the hold before the countdown expires.
+      if (engine.active?.id === 'loadShift' && !state.cargo.crates) engine.clear();
       if (state.crashed || ctx.rule.finished || engine.active) return;
       if (state.onGround && state.groundSpeed < 2) return;
       const shifted = isShifted(state.cargo);

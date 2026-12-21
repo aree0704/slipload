@@ -7,7 +7,7 @@ export function createDecisionEngine() {
     last: null,
     taken: 0,
     history: [],
-    // decision: { id, title, seconds, defaultIndex, options: [{ label, lines, apply(ctx) }] }
+    // decision: { id, title, seconds, defaultIndex, options: [{ label, consequence, apply(ctx) }] }
     raise(decision) {
       if (this.active) return false;
       this.active = Object.assign({ remaining: decision.seconds }, decision);
@@ -18,8 +18,9 @@ export function createDecisionEngine() {
       const active = this.active;
       if (!active || index < 0 || index >= active.options.length) return null;
       const option = active.options[index];
+      const choiceLabel = option.label;
       const effects = option.apply(ctx) || [];
-      const record = { id: active.id, title: active.title, choice: index, choiceLabel: option.label, byDefault: !!byDefault, quick: active.seconds - active.remaining < 3, effects, time: ctx.time };
+      const record = { id: active.id, title: active.title, choice: index, choiceLabel, byDefault: !!byDefault, quick: active.seconds - active.remaining < 3, effects, time: ctx.time };
       this.last = record;
       this.history.push(record);
       this.taken += 1;

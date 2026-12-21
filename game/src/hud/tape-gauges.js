@@ -35,7 +35,7 @@ export function drawSpeedTape(g, rect, state) {
   const clean = toKnots(state.handling.cleanStallSpeed);
   const vref = stall * 1.3;
   const cy = rect.y + rect.h / 2;
-  const px = 3.1;
+  const px = rect.h === 250 ? 3.1 : rect.h / 118;
   g.save();
   g.beginPath();
   g.rect(rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2);
@@ -52,16 +52,19 @@ export function drawSpeedTape(g, rect, state) {
     const major = v % 10 === 0;
     g.fillStyle = THEME.text;
     g.fillRect(rect.x + rect.w - (major ? 22 : 16), y - 0.75, major ? 12 : 6, 1.5);
+    // Reserve the tick labels' space for the reference marks and the value box.
+    if (Math.abs(y - cy) < 23 || Math.abs(y - yOf(stall)) < 15 ||
+        Math.abs(y - yOf(vref)) < 15 || Math.abs(y - yOf(clean)) < 15) continue;
     if (v % 20 === 0) text(g, `${v}`, rect.x + rect.w - 26, y + 4.5, 12.5, THEME.text, 'right');
   }
-  function mark(v, label, color) {
+  function mark(v, label, color, below = false) {
     const y = yOf(v);
     g.fillStyle = color;
     g.fillRect(rect.x + 2, y - 1, rect.w - 4, 2);
-    text(g, label, rect.x + 4, y - 3, 9.5, color);
+    text(g, label, rect.x + 4, y + (below ? 11 : -3), 9.5, color);
   }
   mark(stall, `STALL ${Math.round(stall)}`, THEME.bad);
-  if (Math.abs(stall - clean) > 1.5) mark(clean, `CLEAN ${Math.round(clean)}`, THEME.dim);
+  if (Math.abs(stall - clean) > 1.5) mark(clean, `CLEAN ${Math.round(clean)}`, THEME.dim, (stall - clean) * px < 13);
   mark(vref, `VREF ${Math.round(vref)}`, THEME.cyan);
   g.restore();
   valueBox(g, rect, 'SPD', `${Math.round(kt)}`, 'KT', false);
@@ -73,7 +76,7 @@ export function drawAltitudeTape(g, rect, state, elevationOffset) {
   const ft = toFeet(state.pos.y - state.spec.gearHeight + (elevationOffset || 0));
   const agl = toFeet(state.agl);
   const cy = rect.y + rect.h / 2;
-  const px = 0.42;
+  const px = rect.h === 250 ? 0.42 : rect.h / 800;
   g.save();
   g.beginPath();
   g.rect(rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2);
@@ -87,7 +90,7 @@ export function drawAltitudeTape(g, rect, state, elevationOffset) {
     const major = v % 100 === 0;
     g.fillStyle = THEME.text;
     g.fillRect(rect.x + 10, y - 0.75, major ? 12 : 6, 1.5);
-    if (v % 200 === 0) text(g, `${v}`, rect.x + 26, y + 4.5, 12.5, THEME.text);
+    if (v % 200 === 0 && Math.abs(y - cy) >= 23) text(g, `${v}`, rect.x + 26, y + 4.5, 12.5, THEME.text);
   }
   g.restore();
   valueBox(g, rect, 'ALT', `${Math.round(ft / 2) * 2}`, 'FT', true);
@@ -98,8 +101,8 @@ export function drawAltitudeTape(g, rect, state, elevationOffset) {
   g.fillStyle = vs < -700 ? THEME.bad : THEME.good;
   g.beginPath();
   g.moveTo(rect.x + rect.w + 3, cy + vy);
-  g.lineTo(rect.x + rect.w + 12, cy + vy - 5);
-  g.lineTo(rect.x + rect.w + 12, cy + vy + 5);
+  g.lineTo(rect.x + rect.w + 8, cy + vy - 5);
+  g.lineTo(rect.x + rect.w + 8, cy + vy + 5);
   g.closePath();
   g.fill();
 }
